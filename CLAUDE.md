@@ -226,9 +226,15 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
   artwork with and without the dashed trail. Deliberate for now; if it
   starts reading as a repeat, the hero drawing is the one to cut, not the
   mark.
-- **No privacy policy.** The footer links `/privacy-policy.html`, which 404s.
-  A Shopify app listing needs a working privacy URL, so this is a real gap
-  before submission, not cosmetic.
+- **Privacy policy is in** (2026-12-11). `privacy.html`, served at
+  `https://idiosync.site/privacy`, which is **the URL the Shopify App Store
+  listing links** — keep it working. Its text is copied from the app's own
+  policy (`app/routes/privacy.tsx` in the app repo, also served at `/privacy`
+  on the app's address); section 10, "This website" (GitHub Pages, no
+  cookies or analytics, the beta box's Google Sheet), exists only here. A
+  change to what the app collects is a change to both copies. The footer's
+  "Privacy" link on every page points at it (it used to point at
+  `/privacy-policy.html`, which never existed).
 
 ## Pages
 
@@ -242,6 +248,9 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
   would break the link the day anyone shares it.
 - `pricing.html` — "One-size-fits-noone" (2026-10-23). The credit
   calculator, rebuilt from the one in the Shopify app. See below.
+- `privacy.html` — the privacy policy (2026-12-11). See Status. Set in
+  `--font-ui` like the calculator: dense reference text that needs bold
+  labels, which Bryndan's one weight cannot give it.
 - `templates/*.html` — the six emails themselves, one file each. **No
   front matter, on purpose**: a file without it is a Jekyll static file,
   copied verbatim. Add front matter and Liquid eats every `{{ variable }}`
@@ -417,8 +426,8 @@ stacks, because an email client can't load a self-hosted webfont and these
 are templates for other people's brands, not for idiosync. The site chrome
 around them is Bryndan as usual.
 
-**Chrome styles are duplicated across `index.html`, `templates.html` and
-`pricing.html`** — tokens, header, footer, the narrow-header fixes. A
+**Chrome styles are duplicated across `index.html`, `templates.html`,
+`pricing.html` and `privacy.html`** — tokens, header, footer, the narrow-header fixes. A
 Jekyll layout is the right fix and the Jekyll section already says so, but
 the local preview server doesn't run Jekyll, so a layout can't be
 eyeballed before it ships. Do that refactor when there's a way to verify
