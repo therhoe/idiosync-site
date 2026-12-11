@@ -16,16 +16,22 @@ framing, 2026-10-13).
 That pitch constrains the site, not just the copy. **A page that oversells
 contradicts the product on sight.**
 
-As of 2026-10-13 the homepage is **one letter from Shep and one text link**.
-It is not a marketing page any more — the feature cards, the not-list and
+As of 2026-12-11 the homepage is **a two-column hero, a rule, and Shep's
+letter**, ending in the beta box. It is not a marketing page — the feature cards, the not-list and
 the pricing panel were all deleted, because the letter argues for an app you
 leave as fast as you can and a page of cards to compare would be arguing
 back. Anything you want to add has to beat *nothing*, which is a higher bar
 than it sounds. Concretely, the homepage has:
 
-- one column, and one piece of art: `paper-plane.png`, left-justified at
-  half the measure in the hero. Half-width is the constraint that keeps it
-  a mark rather than a banner — don't let it grow.
+- **a two-column hero** (2026-12-11, Shep's call): headline, sub and the
+  install button on the left, `paper-plane.png` on the right at **a third
+  of the width** — `2fr / 1fr`, and the third is the constraint that keeps
+  the drawing a mark rather than a banner. Don't let it grow. Below 760px
+  the hero stacks and the drawing goes back *above* the headline at half
+  the measure, which is where it sat before the hero went two-up; a
+  third-width plane under the button reads as a stray mark. It was one
+  column with the plane left-justified at half the measure from 2026-10-13
+  until 2026-12-11.
 - white page, white header. `--bg` is #ffffff, not the app's grey, so
   nothing floats on a backdrop. The header carries no fill, only a rule on
   `.bar` — inside the wrap's gutter, so it starts and stops where the
@@ -40,20 +46,25 @@ than it sounds. Concretely, the homepage has:
   inside the black header pill was the one exception, and the pill is
   gone, so #303030 is the only colour the site sets text in. If something
   needs to recede, it recedes by size or position, never by going grey.
-- **the headline and the body are one block, not two.** The sub under the
-  headline is the letter's opening line: same ink, same 62ch measure, and
-  one paragraph space (22px) between it and the first `.letter p` — the
-  same gap the paragraphs have with each other. It used to be 72px, which
-  read as a section break between two separate things. `.letter` has no
-  mobile padding override for the same reason. Don't put the air back.
+- **a 1px rule between the hero and the letter** (2026-12-11, Shep's
+  call) — `.hero-divider`, inside the wrap's gutter like the header's, so
+  it starts and stops where the writing does. From 2026-10-14 until then
+  the headline and the body were deliberately *one* block, because the
+  hero sub was the letter's opening line; Shep's rewrite gives that line
+  back to the letter ("We left the bells and the whistles at home"), so
+  the join had nothing left to hold and the rule is honest. If the sub
+  ever becomes the letter's first line again, the rule should go.
 - one typeface: **Bryndan Write**, self-hosted. See "Type" below.
 - nothing animated beyond hover transitions
-- **nothing to click in the body at all** (2026-10-24). There used to be
-  two things — the black header pill and a text link under the letter,
-  both pointing at `#install` — and both came off when Shep pointed out
-  the app has no App Store listing to send anyone to. The letter now ends
-  at "— Shep" and that is the end of the page. The only thing on the site
-  asking for anything is the beta box, which is a different ask.
+- **exactly two things to click in the body** (2026-12-11): the
+  "Install on Shopify" button in the hero, and the beta box under the
+  letter. Both are the same ask twice over — once before you read, once
+  after. A third is a thing to argue about, not a thing to add.
+  **The install button has no destination.** It points at `#install`,
+  which goes nowhere, because idiosync has no App Store listing yet. Shep
+  asked for the button anyway on 2026-12-11, having removed every install
+  link on 2026-10-24 for exactly that reason — so this is his reversal,
+  not a regression, and the listing URL goes in when it exists.
 
 Before adding anything to this site, ask whether the thing you're adding is
 the kind of thing the product refuses to ship. If it is, don't.
@@ -164,35 +175,39 @@ about 32px to spare), but the face is still wide: **check the header at
 
 The copy is Shep's now. The scaffold's draft marketing copy is gone.
 
-- **The letter is the page.** Replaced wholesale 2026-10-14 — the
-  "we used to… now we…" letter is gone; the current one runs from "Email
-  marketing is an important component of ecommerce" to "Cheers." It is
-  about half the length and makes the argument straight instead of by
-  lament. Shep's, kept verbatim apart
-  from the typo fixes listed under Style. Don't tighten it, don't break it
-  into sections, don't pull a line out as a pull-quote. The voice is the
-  pitch.
-- **Headline and sub are Shep's**, redlined 2026-10-13: "An
-  under-complicated email service" / "We left the bells and the whistles at
-  home. I don't think you'll miss them." He sent the headline in Title
-  Case; it was normalized to sentence case per the Style rule below, so if
-  it ever reappears capitalized that is a deliberate reversal, not a
-  regression. The "we / I" shift in the sub is his and is kept verbatim.
+- **The letter is the page.** Rewritten by Shep 2026-12-11. It now opens
+  on "We left the bells and the whistles at home" — the line that used to
+  be the hero sub — and runs to "Cheers." Two changes of substance from
+  the 2026-10-14 version: the "no AI" paragraph is gone, replaced by the
+  BFCM one that says there *is* AI and why ("easier than editing HTML and
+  better than a visual builder"), and the bicycle line now names idiosync
+  instead of "this". Shep's, kept verbatim apart from the typo fixes
+  listed under Style. Don't tighten it, don't break it into sections,
+  don't pull a line out as a pull-quote. The voice is the pitch.
+  The 2026-10-14 letter is in git at `0094bbf`.
+- **Headline and sub are Shep's**, replaced 2026-12-11: "idiosync is a
+  lean email marketing machine" / "No external app, no convoluted
+  pricing, no bolt-on services, no need for an idiosync 'expert' to tell
+  you what a flow is, just a good app to get good work done." He sent
+  both with "Idiosync" capitalised; lowercased per the brand rule, and
+  the headline's trailing full stop was dropped because no headline on
+  this site carries one. The previous pair — "An under-complicated email
+  service" / "We left the bells and the whistles at home" — was his too,
+  from 2026-10-13; the sub of it survives as the letter's first line.
 - **Pricing is on its own page, not the homepage** (2026-10-23). The old
   placeholder panel went with the cards and did not come back; what came
   back instead is a real calculator on `pricing.html`. The letter still
   doesn't name a price and the homepage still doesn't ask — that was the
   point of deleting the panel, and it survives.
-- **There is no install link anywhere any more** (2026-10-24, Shep's
-  call). Every "Install on Shopify" pointed at `#install`, a dead anchor,
-  because the app has no App Store listing URL. Shep's reasoning: the app
-  isn't listed, so the only thing the site can honestly collect right now
-  is beta testers. Removed from all five places — the header pill on
-  `index.html`, `pricing.html` and `templates.html`, plus the text link
-  under the letter and the one under the pricing total. **The beta box is
-  now the site's only call to action.** When the listing exists, this is a
-  new decision about where an install link goes, not a restore — though
-  the old markup and CSS are in git if you want the shape of it.
+- **There is one install link, and it still goes nowhere** (2026-12-11,
+  Shep's call). On 2026-10-24 all five were removed — the header pill on
+  all three pages, the text link under the letter, the one under the
+  pricing total — because every one pointed at `#install`, a dead anchor,
+  and the app has no App Store listing URL. Shep asked for the button
+  back in the hero on 2026-12-11 and it still points at `#install`. That
+  is a knowing trade, not an oversight: **someone who clicks it gets
+  nothing.** Put the real listing URL in the moment there is one. The
+  header pill did *not* come back, and neither did the pricing-page link.
 - **Two images, both line art.** `paper-plane.png` (hero, 1200px wide) and
   `logo.png` — black strokes on transparency, trimmed to the artwork. Any
   future art has to be transparent line work or it needs its own handling.
@@ -202,11 +217,11 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
   name off the page. Sized by height to sit with the type; the heroes site
   sizes its mark by width because that one *is* the lettering. `favicon.png`
   is the same mark, centred on a 180px square with 10% padding.
-- **Nothing on the site is loud any more.** The black header pill was the
-  one filled button, and it went with the rest of the install links on
-  2026-10-24. The "one filled button" allowance the CSS comments keep
-  referring to is now unspent — which is not an invitation to spend it on
-  the beta box. See the beta box section.
+- **The one filled button is the hero's install button** (2026-12-11).
+  That allowance belonged to the black header pill until 2026-10-24 and
+  went unspent after it; `.btn-install` spends it now. There is exactly
+  one — if a second filled button turns up anywhere on the site, one of
+  them is wrong, and the beta box is not it. See the beta box section.
 - **The plane appears twice** — header mark and hero drawing, the same
   artwork with and without the dashed trail. Deliberate for now; if it
   starts reading as a repeat, the hero drawing is the one to cut, not the
@@ -218,14 +233,13 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
 ## Pages
 
 - `index.html` — homepage. Inline `<style>` with the token block at the
-  top. Sections: hero (drawing, headline, sub), the letter, footer. The
-  install link that used to sit between the letter and the footer came
-  off on 2026-10-24.
-- `templates.html` — "A little inspo" (2026-10-14). Six example emails,
-  each with a *Copy prompt* button. See below. The **file name stays
-  `templates.html`** even though the page is no longer called that — the
-  URL is accurate either way and renaming it would break the link the day
-  anyone shares it.
+  top. Sections: hero (headline, sub, install button, drawing), the
+  `.hero-divider` rule, the letter, the beta box, footer.
+- `templates.html` — "A little inspo" (2026-10-14). **Unlisted since
+  2026-12-11** — see below. Six example emails, each with a *Copy prompt*
+  button. The **file name stays `templates.html`** even though the page is
+  no longer called that — the URL is accurate either way and renaming it
+  would break the link the day anyone shares it.
 - `pricing.html` — "One-size-fits-noone" (2026-10-23). The credit
   calculator, rebuilt from the one in the Shopify app. See below.
 - `templates/*.html` — the six emails themselves, one file each. **No
@@ -240,45 +254,35 @@ phone.
 
 ## The beta box
 
-Added 2026-10-23, Shep's call. A fixed panel at the top right of the
-homepage — "I wanna be a beta tester" and an email field — that stays put
-once the letter scrolls past.
+Added 2026-10-23, Shep's call. **Moved into the flow on 2026-12-11**:
+it is now the last thing on the homepage, under the letter — "I wanna be a
+beta tester" and an email field, as the page's closing ask. That is where
+the ask belongs: you read the argument, and then you are asked.
 
-It sits one header-padding (14px) below the header rule, which is the same
-gap the header row has above it, so at the top of the page the two are
-evenly spaced either side of the line. That number is `--header-h` plus
-14px in `index.html`.
+It used to be a panel fixed to the top right, one header-padding below the
+header rule, that stayed put as the letter scrolled past. Moving it
+retired three things with it — the `.beta-rail` fixed wrapper, the 920px
+collapse to "beta tester?" and a chevron, and the measured 150px closed
+width — along with the toggle button and its script. All of it is in git
+at `0094bbf` if the floating version is ever wanted back.
 
-**`--header-h` is 73px** — 14 + a 44px row + 14 + the 1px rule. That 44px
-used to be the install pill, and when the pill came off on 2026-10-24 the
-header would have collapsed to the wordmark (~61px), dragging the rule and
-the beta box up with it. So `.site-header .bar` now carries
-`min-height: var(--header-h)` on all three pages: **the bar IS the token,
-by definition, at every width.** That also retired the 67px override at
-420px, which only existed because the pill shrank there. Box-sizing is
-border-box, so the token is the whole thing. Change the bar's padding and
-this has to change with it or the box drifts off the line.
+**`--header-h` is still 73px** — 14 + a 44px row + 14 + the 1px rule —
+and `.site-header .bar` still carries `min-height: var(--header-h)` on all
+three pages: **the bar IS the token, by definition, at every width.** That
+floor existed to stop the header collapsing to the wordmark (~61px) when
+the install pill came off and dragging the pinned beta box up with it. The
+box is no longer pinned to anything, so the floor is now just an even
+header — worth keeping, but no longer load-bearing. `--beta-top` is gone.
 
-**It is not a black pill, deliberately — and that got more important on
-2026-10-24, not less.** The install pill came off that day, so the filled
-button is going spare and the box is now the only thing on the site asking
-for anything. Both of those read as arguments for finally filling it in.
-They are not. A fixed panel is already the loudest thing added to this
-page since the cards came off it; a fill on top of that is the page
-shouting at someone who came to read a letter. White box, hairline border,
-underlined Send. If this ever changes it is Shep's call, not a tidy-up.
+**It is still not a filled button, deliberately.** The hero's "Install on
+Shopify" is the site's one filled thing as of 2026-12-11; a second one
+here would have the page asking twice, loudly, and the box is the quieter
+of the two asks on purpose. White box, hairline border, underlined Send.
+If this ever changes it is Shep's call, not a tidy-up.
 
-**Below 920px it collapses** to "beta tester?" and a chevron, and opens on
-tap. 920 is not a phone breakpoint, it is where the letter's 62ch measure
-and a 300px panel stop fitting side by side — at 930px there is 38px of
-clearance and that is as tight as it gets. Don't raise it.
-
-The open/close is a `0fr` → `1fr` grid row (so it animates to the panel's
-real height, never a max-height guess) plus a width transition from 150px
-to 268px. **150px is measured** — "beta tester?" and the chevron set in
-Bryndan, rounded up. Change that label and it has to be remeasured; there
-is no CSS way to animate from a content-sized width, which is why the
-number is there at all.
+**Capped at 420px wide**, not the letter's full 62ch measure — an email
+field a paragraph wide looks like a form, and this is one question. It
+runs full width below that.
 
 **Signups go to a Google Sheet**, through an Apps Script web app (Shep's
 call, 2026-10-23, after weighing Formspree — free tier caps at 50/month
@@ -326,12 +330,20 @@ that fills it gets the success message and is silently dropped. The script
 also shape-checks the address and dedupes case-insensitively. If it ever
 does get flooded, archive the deployment and deploy a fresh URL.
 
-**The homepage only.** `templates.html` does not have the box, which is a
-real inconsistency given the two pages otherwise share their chrome — see
-the note in the inspo section about the duplication. Adding it means
-copying the CSS, the markup and the script into the second file.
+**The homepage only.** Neither `pricing.html` nor `templates.html` has
+the box. That mattered more when it floated on one page and not the
+others; now it is simply a section the homepage has. Adding it elsewhere
+means copying the CSS, the markup and the script into that file.
 
 ## A little inspo
+
+**Unlisted since 2026-12-11** (Shep's call). The page still answers at
+`/templates.html` — nothing is deleted — but no link on the site points at
+it, it carries `<meta name="robots" content="noindex, follow">`, and its
+front matter sets `sitemap: false` so `jekyll-sitemap` leaves it out. The
+two nav links (`index.html`, `pricing.html`) and the footer link on
+`index.html` are what came out; put them back to bring it out of hiding.
+Everything below still describes the page as built.
 
 The second page (2026-10-14). Shep's plan: the app makes you paste in your
 own HTML, so the site shows you six emails worth copying and hands you a
@@ -510,26 +522,25 @@ something nothing could deliver. The total is now the last thing in the
 panel, which is honest: buying happens in Shopify, when there is a Shopify
 listing to buy it from.
 
-## The header, now that there are three things in it
+## The header, now that there are two things in it
 
-Mark, "Pricing", "A little inspo". The install pill was the fourth and
-came off on 2026-10-24. Bryndan is wide and this is the row where that
-costs something, so **both text links drop out together below 340px** —
-but that number is now a safety net, not a fit. It was 640px while the
-pill was in the row, which meant the header spent every phone width as a
-bare wordmark with nothing in it. Measured with the real face, the three
-remaining things fit down to 320px with about 32px to spare, so the links
-stay. 340px is there for the narrowest screens and for a reader running a
-larger base font.
+Mark and "Pricing". The install pill was the fourth thing and came off on
+2026-10-24; "A little inspo" was the third and came off on 2026-12-11 when
+that page was unlisted. The install button lives in the hero now, not
+here — don't put a pill back in this row to match it.
 
-They go together on purpose — dropping one and keeping the other leaves a
-lopsided header that reads as a bug. The footer carries both links on
-every page, which is what keeps the site navigable on a phone.
+Bryndan is wide and this used to be the row where that cost something. The
+links still drop out below 340px, but with one link left that rule is
+purely a safety net for the narrowest screens and for a reader running a
+larger base font — measured with the real face, mark + wordmark +
+"Pricing" fit at 320px with room to spare. The footer carries the link
+either way.
 
-**32px of slack is not much.** Anything that joins this row needs
-re-measuring at 320px, not eyeballing it.
+**Anything that joins this row needs re-measuring at 320px, not
+eyeballing it.** The row looks roomy now; it was not roomy with four
+things in it, and that is one change away.
 
-That breakpoint and the whole chrome block are now duplicated in **three**
+That breakpoint and the whole chrome block are duplicated in **three**
 files: `index.html`, `templates.html`, `pricing.html`. A Jekyll layout is
 still the right fix and still can't be eyeballed on the static preview
 server. Until then, a change to the header or the tokens is a change to
@@ -560,6 +571,11 @@ after `canonical`.
 - The plane is **small and low in the card on purpose** — its dashed trail
   climbs up and left out of the nose and lands in the headline at any
   larger size. Re-render and look at the PNG after touching either.
+- **The card carries the headline, so it goes stale when the headline
+  changes.** Re-run the script and look at the PNG; it asserts that the
+  wrapped headline does not run into the plane, so a longer one will trip
+  the build rather than ship a collision. The three `og:image:alt` lines
+  quote the headline too — all three pages, change one, change all three.
 - PNG, composited onto opaque white, not the transparent `paper-plane.png`
   and not SVG: scrapers don't render SVG, and X in dark mode would draw the
   black strokes on near-black.
@@ -626,26 +642,29 @@ breaks the meaning. Do NOT "fix" grammatical quirks that could be
 deliberate, or creative spellings — when in doubt, keep it verbatim and
 flag it instead.
 
-What that meant for the current letter (2026-10-14), as a worked example.
+What that meant for the current letter and hero (2026-12-11), as a worked
+example.
 
-Fixed: "built it" → "built in" and "some built it version" → "built-in
-version" (twice — the same slip, and it inverts the sentence's meaning);
-"and them move on" → "and then move on"; "distrcations" → "distractions";
-"whether its" → "whether it's"; "claude or gpt" → "Claude or GPT"
-(companies and products); "Idiosync" → "idiosync", twice, per the brand
-rule. Straight quotes and apostrophes were curled to match the page.
+Fixed: "Idiosync" → "idiosync" four times (headline, sub, bicycle line,
+"Our hope with idiosync") per the brand rule; "behemouth" → "behemoth",
+plus the full stop missing at the end of that same sentence; the double
+space in "get  good work done"; and the trailing full stop on the
+headline, because no headline on this site carries one. Straight quotes
+and apostrophes were curled to match the page.
 
-Left alone, deliberately: "kinda", "barebones", "a shitty version",
-"Yeah... that." as three periods rather than an ellipsis, and the capital
-"DO" in "What you DO gain" — that is emphasis in Shep's voice, and caps
-are the right way to carry it here because the face has one weight and
-cannot go bold.
+Left alone, deliberately: "barebones"; "It's a solid set up" as three
+words; "We know that it is not for everyone" rather than the tighter
+"it's not for everyone"; and both three-period beats, "Yeah... that." and
+"(what a time to test out a new platform...whew)" — the second with no
+space after the periods, exactly as he typed it. Those match the
+"Yeah... that." precedent from the 2026-10-14 letter and are his voice,
+not an ellipsis waiting to be fixed.
 
-**Flagged, not fixed:** "It's kinda like the legacy software are a line of
-luxury cars" — "software are" is a number disagreement, but it could be
-him treating the legacy apps as a plural set. Per the rule above it was
-left verbatim. If Shep wants it, "the legacy software is a line of luxury
-cars" or "the legacy apps are a line of luxury cars" both work.
+Note that the 2026-10-14 letter's flagged line is gone: "It's kinda like
+the legacy software are a line of luxury cars" is now "Think of it like
+the legacy apps are a line of luxury cars", which Shep rewrote himself.
+It was flagged for the number disagreement and never changed here; his
+rewrite settled it.
 
-The earlier letter's fix list (2026-10-13) is in git history at `efde2c3`
-if the old copy ever needs restoring.
+The 2026-10-14 letter's own fix list is in git history at `0094bbf`, and
+the 2026-10-13 one at `efde2c3`, if either copy ever needs restoring.

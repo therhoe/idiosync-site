@@ -29,7 +29,7 @@
   <meta property="og:image" content="https://idiosync.site/assets/social-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="A hand-drawn paper plane beside the words “An under-complicated email service”.">
+  <meta property="og:image:alt" content="A hand-drawn paper plane beside the words “idiosync is a lean email marketing machine”.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="idiosync — plain email for Shopify">
   <meta name="twitter:description" content="idiosync is the most toned-down email app for Shopify. No bells, no whistles — blasts, a few automations, and a sign-up form. That's it.">
@@ -43,17 +43,18 @@
   <link rel="preload" href="assets/fonts/bryndan-write.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     /* ====================================================================
-       Homepage. One drawing, one headline, one piece of writing, one link.
+       Homepage. A two-column hero, a rule, one piece of writing, one ask.
 
        The page used to be a marketing site -- feature cards, a not-list, a
        pricing panel. Shep replaced all of it with the letter below, and the
-       letter is the whole argument: an app you leave as fast as you can.
-       A page that then asked you to compare three cards and a price would
-       be arguing with it. So there is nothing here to click except the one
-       link that does the thing.
+       letter is still the whole argument: an app you leave as fast as you
+       can. A page that then asked you to compare three cards and a price
+       would be arguing with it.
 
-       Keep it that way. A section added to this page has to beat "nothing",
-       which is a higher bar than it sounds.
+       There are exactly two things to click in the body, and both are the
+       same ask twice over: "Install on Shopify" in the hero, and the beta
+       box under the letter. Nothing else. A third thing added here has to
+       beat "nothing", which is a higher bar than it sounds.
 
        Tokens are lifted from the app UI (`idio UI/index.html`) so the site
        and the app read as one thing: Shopify-adjacent greys, #303030 ink.
@@ -116,7 +117,6 @@
          move together -- change the bar's padding or the row height and
          these have to follow. */
       --header-h: 73px;
-      --beta-top: calc(var(--header-h) + 14px);
       /* The face has ONE weight. Anything asking for bold gets a
          browser-synthesized smear, so nothing on this page sets a weight
          above 500 -- see the note on .hero h1. */
@@ -142,10 +142,11 @@
     .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
 
     /* --- header --------------------------------------------------------
-       Wordmark left, two text links right. The install pill that used to
-       close this row came off on 2026-10-24 -- the app has no App Store
-       listing yet, so there was nothing behind it. Not sticky: nothing
-       here is urgent enough to follow you down the page.
+       Wordmark left, one text link right. The install pill that used to
+       close this row came off on 2026-10-24, and "A little inspo" went on
+       2026-12-11 when that page was unlisted -- so "Pricing" is the whole
+       nav. Not sticky: nothing here is urgent enough to follow you down
+       the page.
 
        The header is the same white as the page -- no bar, no fill, just a
        rule. That rule lives on `.bar`, inside the wrap's gutter, so it
@@ -170,7 +171,9 @@
          2026-10-24 that height was a side effect of the 44px install pill
          sitting in the row; with the pill gone the tallest thing left is
          the wordmark and the header would have collapsed to ~61px,
-         dragging the rule -- and the beta box pinned to it -- up with it.
+         dragging the rule up with it. (The beta box used to be pinned to
+         that rule, which is what made the collapse worth preventing; the
+         box is in the flow now, but the even header is worth keeping.)
          Border-box, so this is the whole 14 + 44 + 14 + 1. */
       min-height: var(--header-h);
       border-bottom: 1px solid var(--border);
@@ -189,11 +192,11 @@
       height: 24px;
       width: auto;
     }
-    /* Two text links, and nothing else. The black install pill used to sit
-       on the end of this row; it came off 2026-10-24 because the app has
-       no App Store listing to send anyone to. Nothing on this page raises
-       its voice any more -- see the note above .beta-rail before you give
-       that allowance to something else. */
+    /* One text link, and nothing else. The black install pill used to sit
+       on the end of this row and came off 2026-10-24; the install button
+       is in the hero now, not here. "A little inspo" was the second link
+       until 2026-12-11 -- the page is unlisted, so nothing points at it.
+       The row has room for more and that is not a reason to fill it. */
     .site-nav { display: inline-flex; align-items: center; gap: 22px; }
     .site-nav a.nav-link {
       font-size: 0.95rem;
@@ -210,18 +213,26 @@
        straight off disk, which is how the file usually gets eyeballed. The
        heroes site does the same.
 
-       The drawing is a hand-drawn paper plane -- left-justified at half the
-       measure, not a banner. Half-width is the whole point: a mark the
-       column can hold, rather than art the page is built around. It is
-       black strokes on transparency, so it sits on the white page with no
-       box around it.
+       Two columns as of 2026-12-11 (Shep's call): the writing and the
+       install button on the left, the drawing a third of the width on the
+       right. It used to be one column with the plane left-justified at half
+       the measure above the headline.
+
+       The ratio is the whole constraint -- 2fr / 1fr, so the drawing is a
+       third of the row and never more. It is black strokes on transparency,
+       so it still sits on the white page with no box around it.
        ------------------------------------------------------------------ */
     .hero { padding-block: 72px 0; }
-    .hero-art { margin: 0 0 40px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .hero-art { margin: 0; }
     .hero-art img {
       display: block;
-      width: 50%;
-      min-width: 240px;
+      width: 100%;
       height: auto;
     }
     .hero h1 {
@@ -234,31 +245,66 @@
       line-height: 1.08;
       letter-spacing: -0.03em;
     }
-    /* Not a deck any more: same ink and the same measure as the letter, so
-       it reads as the body's first line rather than a caption under the
-       headline. Still a notch larger -- that is the only thing marking it
-       as the opening. */
+    /* Same ink and roughly the letter's measure, a notch larger than body
+       copy -- that size is the only thing marking it as the opening. */
     .hero .sub {
-      max-width: 62ch;
+      max-width: 54ch;
       margin: 0;
       font-size: clamp(1.05rem, 1.6vw, 1.15rem);
       line-height: 1.72;
+    }
+
+    /* The one filled button on the site. It is the allowance the install
+       pill used to spend and gave back on 2026-10-24; Shep asked for it
+       here instead on 2026-12-11. There is exactly one -- if a second
+       filled button ever shows up, one of them is wrong.
+
+       NOTE: it has no destination yet. idiosync has no App Store listing,
+       so `href` points at `#install`, which goes nowhere. Swap it for the
+       real listing URL the day there is one. */
+    .hero-cta { margin: 28px 0 0; }
+    .btn-install {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: var(--control-height);
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--ink-text);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity .15s ease;
+    }
+    .btn-install:hover { opacity: .88; }
+    .btn-install:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* The divider between the hero and the letter (2026-12-11). A rule
+       inside the wrap's gutter, like the header's -- so it starts and stops
+       where the writing does and does not read as a toolbar. */
+    .hero-divider {
+      margin-block: 56px 0;
+      border: 0;
+      border-top: 1px solid var(--border);
     }
 
     /* --- the letter ----------------------------------------------------
        62-character measure: this is reading, not scanning, so it gets a
        line you can track across, with a loose leading for the same reason.
 
-       It is NOT a separate band from the hero (Shep's call, 2026-10-14).
-       The sub above is the same ink on the same measure, and the gap here
-       is one paragraph space -- the 72px that used to sit here read as a
-       section break between two things, when it is just a headline and
-       the body under it. Don't put the air back.
+       It IS a separate band from the hero as of 2026-12-11 -- there is a
+       rule between them, which Shep asked for. From 2026-10-14 until then
+       the hero sub was the letter's opening line and the two ran together
+       at a paragraph's gap; the rewritten letter carries that line itself
+       ("We left the bells and the whistles at home"), so the hero sub no
+       longer belongs to the body and the join had nothing left to hold.
 
        Shep's one-line paragraphs are his beats. They are paragraphs, not
        <br>s, so they keep their air on a phone.
        ------------------------------------------------------------------ */
-    .letter { padding-block: 22px 0; }
+    .letter { padding-block: 48px 0; }
     .letter p {
       max-width: 62ch;
       margin: 0 0 22px;
@@ -276,11 +322,20 @@
     footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
     footer a { text-decoration: underline; text-underline-offset: 3px; }
 
+    /* One column below this. The drawing goes back ABOVE the headline and
+       back to half the measure -- a third-width plane under the install
+       button reads as a stray mark, and half-width above the writing is
+       exactly where it sat before the hero went two-up. */
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-art { order: -1; }
+      .hero-art img { width: 50%; min-width: 240px; }
+    }
     @media (max-width: 600px) {
       :root { --gutter: 18px; }
       .hero { padding-top: 56px; }
-      /* No .letter override here on purpose -- a 56px gap on a phone would
-         undo the join and split the page back into two blocks. */
+      .hero-divider { margin-top: 44px; }
+      .letter { padding-top: 40px; }
     }
     /* Bryndan is a wide face -- noticeably wider than the system stack this
        page used to be set in -- and the header is the one row where that
@@ -296,8 +351,9 @@
        where the header spent every phone width as a bare wordmark with
        nothing to click. 340px is a safety net for the narrowest screens
        and for a reader running a larger base font, not a fit the layout
-       needs. They still go together -- dropping one and not the other
-       reads as a bug -- and the footer carries both either way.
+       needs. Since 2026-12-11 "A little inspo" is gone and "Pricing" is
+       the only link left, so this rule is pure safety net; the footer
+       carries it either way.
 
        Measured, not guessed, at 320/360/405/430px. Re-measure if anything
        joins this row; 32px of slack is not much to spend. */
@@ -306,53 +362,40 @@
     }
 
     /* --- the beta box --------------------------------------------------
-       Shep's call, 2026-10-23. A fixed panel at the top right, so it is
-       still there when the letter has scrolled past.
+       Shep's call, 2026-10-23; moved into the flow on 2026-12-11.
 
-       It sits one header-padding below the rule -- the same 14px the
-       header row has ABOVE the rule -- so at the top of the page the row
-       and the box are evenly spaced either side of the line. That is what
-       `--beta-top` is: the header's own height plus that one gap. If the
-       header's height changes, change it here too, or the box drifts off
-       the line.
+       It used to be a panel fixed to the top right, one gap below the
+       header rule, that collapsed to "beta tester?" and a chevron below
+       920px. It is now the last thing on the page, under the letter --
+       which is where the ask belongs: you read the argument, and then you
+       are asked. That also took three things with it: the fixed rail, the
+       920px collapse, and the measured 150px closed width. All of it is in
+       git at 0094bbf if the floating version is ever wanted back.
 
-       It is deliberately NOT a black pill, and that did not change when
-       the install pill came off on 2026-10-24. The box is now the only
-       thing on the site asking for anything, so the filled-button
-       allowance is going spare -- and spending it here is exactly the
-       trade this page keeps refusing. A fixed panel is already the
-       loudest thing added since the cards came off; a fill on top of that
-       is the page shouting at someone who came to read a letter. White
-       box, hairline border, Send as underlined text.
+       Still deliberately NOT a black pill. The hero's install button is
+       the site's one filled thing; a second one here would have the page
+       asking twice, loudly. White box, hairline border, Send as underlined
+       text.
 
-       The rail is full-width and click-through (`pointer-events: none`) so
-       it can borrow `.wrap` and line the box's right edge up with the
-       pill's, rather than guessing at an offset from the window.
+       Capped at 420px rather than running the letter's full 62ch measure --
+       an email field a paragraph wide looks like a form, and this is one
+       question.
        ------------------------------------------------------------------ */
-    .beta-rail {
-      position: fixed;
-      top: var(--beta-top);
-      left: 0;
-      right: 0;
-      z-index: 20;
-      pointer-events: none;
-    }
-    .beta-rail .wrap { display: flex; justify-content: flex-end; }
+    .beta-section { padding-block: 8px 0; }
     .beta {
-      pointer-events: auto;
-      width: 300px;
+      width: 420px;
       max-width: 100%;
-      padding: 14px 16px;
+      padding: 16px 18px;
       border: 1px solid var(--border);
       border-radius: var(--radius);
       background: var(--surface);
     }
     .beta-title {
-      margin: 0 0 10px;
-      font-size: 0.95rem;
+      margin: 0 0 12px;
+      font-size: 1.0625rem;
       line-height: 1.4;
     }
-    .beta-form { display: flex; align-items: center; gap: 10px; }
+    .beta-form { display: flex; align-items: center; gap: 12px; }
     .beta-form input {
       flex: 1 1 auto;
       min-width: 0;          /* a flex input will not shrink below its size
@@ -380,7 +423,6 @@
       pointer-events: none;
     }
     .beta-form input:focus-visible,
-    .beta-toggle:focus-visible,
     .beta-send:focus-visible {
       outline: 2px solid var(--ink);
       outline-offset: 1px;
@@ -402,78 +444,11 @@
     .beta-send:hover { text-decoration-thickness: 2px; }
     /* Empty until the form says something, so it takes no room at rest. */
     .beta-note {
-      margin: 8px 0 0;
+      margin: 10px 0 0;
       font-size: 0.85rem;
       line-height: 1.4;
     }
     .beta-note:empty { display: none; }
-
-    /* The toggle is the whole box on a narrow screen and does not exist on
-       a wide one -- where the panel is simply always open. */
-    .beta-toggle { display: none; }
-
-    /* --- the beta box, narrow ------------------------------------------
-       Below this width the letter's 62ch measure and a 300px panel stop
-       fitting side by side, so the box collapses to "beta tester?" and a
-       chevron, and opens on tap (Shep's call, 2026-10-23).
-
-       The open/close is a 0fr -> 1fr grid row rather than a max-height
-       guess, so it animates to the panel's real height and never clips the
-       input or leaves dead space under it. The inner div needs
-       `overflow: hidden` for that to read as a wipe.
-       ------------------------------------------------------------------ */
-    @media (max-width: 920px) {
-      /* Closed, the box is just wide enough for "beta tester?" and the
-         chevron -- 135px of it measured in Bryndan, rounded up for slack.
-         It is a hardcoded number because there is no CSS way to animate
-         from a content-sized width, and the alternative (letting the
-         closed box stay as wide as the panel it is hiding) puts a 268px
-         slab over the letter on a 375px screen. CHANGE THE LABEL AND THIS
-         HAS TO BE REMEASURED. If the face fails to load the fallback is
-         narrower, so it degrades to a little extra padding, not a clip. */
-      .beta {
-        width: 268px;
-        max-width: 100%;
-        padding: 0;
-        overflow: hidden;      /* the inner panel keeps its full width
-                                  while the box narrows, so the form does
-                                  not reflow mid-animation */
-        transition: width .45s ease;
-      }
-      .beta[data-open="false"] { width: 150px; }
-      .beta-panel-inner { width: 268px; }
-      .beta-toggle {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        width: 100%;
-        padding: 10px 14px;
-        border: 0;
-        border-radius: var(--radius);
-        background: none;
-        color: inherit;
-        font-family: inherit;
-        font-size: 0.95rem;
-        cursor: pointer;
-      }
-      .beta-chevron { transition: transform .45s ease; }
-      .beta[data-open="true"] .beta-chevron { transform: rotate(180deg); }
-      .beta-panel {
-        display: grid;
-        grid-template-rows: 0fr;
-        transition: grid-template-rows .45s ease;
-      }
-      .beta[data-open="true"] .beta-panel { grid-template-rows: 1fr; }
-      .beta-panel > .beta-panel-inner { overflow: hidden; }
-      /* The toggle already says it; the heading would be the same words
-         twice in a box this small. */
-      .beta-title { display: none; }
-      .beta-form { padding: 0 14px 14px; }
-      .beta-note { padding: 0 14px 12px; margin-top: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .beta, .beta-panel, .beta-chevron { transition: none; }
-    }
 
     @media (max-width: 420px) {
       .site-header .bar { gap: 10px; }
@@ -498,80 +473,65 @@
       </a>
       <nav class="site-nav">
         <a class="nav-link" href="pricing.html">Pricing</a>
-        <a class="nav-link" href="templates.html">A little inspo</a>
       </nav>
     </div>
   </div>
 </header>
 
-<!-- The beta box. Fixed at the top right, one gap below the header rule;
-     see the CSS for why it is a white box and not a second black pill.
-     Collapses to "beta tester?" and a chevron below 920px. -->
-<div class="beta-rail">
-  <div class="wrap">
-    <div class="beta" id="beta" data-open="false">
-      <button class="beta-toggle" type="button" aria-expanded="false" aria-controls="beta-panel">
-        <span>beta tester?</span>
-        <!-- aria-hidden: the button's text already says it. -->
-        <svg class="beta-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-          <path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-      <div class="beta-panel" id="beta-panel">
-        <div class="beta-panel-inner">
-          <p class="beta-title">I wanna be a beta tester</p>
-          <form class="beta-form" id="beta-form" novalidate>
-            <input type="email" id="beta-email" name="email" autocomplete="email"
-                   placeholder="you@yourshop.com" aria-label="Your email address" required>
-            <!-- Honeypot. Hidden from sight and from the tab order, and
-                 named something a bot will want to fill in. A real person
-                 cannot reach it; anything that does is not a person, and
-                 the script drops the submission without saying so. It is
-                 `aria-hidden` AND `tabindex="-1"` so a screen reader user
-                 never lands in it by accident. Do not add a label. -->
-            <input type="text" class="beta-hp" name="company" tabindex="-1"
-                   autocomplete="off" aria-hidden="true">
-            <button type="submit" class="beta-send">Send</button>
-          </form>
-          <p class="beta-note" id="beta-note" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <main>
 
-  <!-- Headline and sub are Shep's, redlined 2026-10-13. -->
+  <!-- Headline, sub and button are Shep's, 2026-12-11. Two columns:
+       writing left, drawing a third of the width right. "Idiosync" came in
+       capitalised in both the headline and the sub and is lowercased here
+       per the brand rule.
+
+       The install button has no destination -- see the note on
+       .btn-install. -->
   <section class="hero wrap">
-    <div class="hero-art">
-      <img src="paper-plane.png" width="1200" height="830"
-           alt="A hand-drawn paper plane, with a dashed line trailing behind it.">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>idiosync is a lean email marketing machine</h1>
+        <p class="sub">No external app, no convoluted pricing, no bolt-on services, no need for an idiosync “expert” to tell you what a flow is, just a good app to get good work done.</p>
+        <p class="hero-cta"><a class="btn-install" href="#install">Install on Shopify</a></p>
+      </div>
+      <div class="hero-art">
+        <img src="paper-plane.png" width="1200" height="830"
+             alt="A hand-drawn paper plane, with a dashed line trailing behind it.">
+      </div>
     </div>
-    <h1>An under-complicated email service</h1>
-    <p class="sub">We left the bells and the whistles at home. I don't think you'll miss them.</p>
   </section>
 
-  <!-- Shep's letter, replaced wholesale 2026-10-14. This is the page; it
-       replaced the feature cards, the not-list and the pricing panel.
+  <hr class="hero-divider">
 
-       Kept verbatim except for outright typos (see CLAUDE.md for the list).
+  <!-- Shep's letter, rewritten by him 2026-12-11. This is the page.
+
+       Kept verbatim except for outright typos: "Idiosync" to lowercase
+       twice per the brand rule, "behemouth" to "behemoth", and a missing
+       full stop at the end of that same sentence. Left alone on purpose:
+       "barebones", "It's a solid set up", and both three-period beats
+       ("Yeah... that." and "platform...whew") -- those are his, and match
+       the precedent in the earlier letter.
+
        Do not tighten it, do not break it into sections, do not pull a line
-       out as a pull-quote. The voice is the product pitch.
-
-       Shep's draft opened on the hero sub repeated word for word. It is not
-       repeated here -- the same sentence twice, a few lines apart, reads as
-       a mistake rather than a refrain. -->
+       out as a pull-quote. The voice is the product pitch. The one-line
+       paragraphs are his beats; they are paragraphs, not <br>s, so they
+       keep their air on a phone. -->
   <section class="letter wrap">
+    <p>We left the bells and the whistles at home. I don’t think you’ll miss them.</p>
+
     <p>Email marketing is an important component of ecommerce. But somewhere along the way, the software we used for email went off the rails. Every app available to us became a labyrinth, and managing it became its own cottage industry.</p>
 
-    <p>So one day the two of us decided to build a version that is stripped down as much as possible. It’s kinda like the legacy software are a line of luxury cars, and this is a bicycle. Have you heard the saying, “I’d rather be laughing on a bike than crying in a BMW”? Yeah... that.</p>
+    <p>So one day the two of us decided to build a version that is stripped down as much as possible. Think of it like the legacy apps are a line of luxury cars, and idiosync is a bicycle. Have you heard the saying, “I’d rather be laughing on a bike than crying in a BMW”?</p>
 
-    <p>idiosync is barebones on purpose. It’s not for everyone. It’s just a tool to send emails. There is no training or agencies that specialize in managing it. You just go in, get the thing done, and then move on.</p>
+    <p>Yeah... that.</p>
 
-    <p>There is also no AI built in. Because people are better at using their own AI, whether it’s Claude or GPT or whatever, than they are at using some built-in version. So you’ll probably use AI, but not a shitty version duct-taped inside so we can “get funded.”</p>
+    <p>We went barebones on purpose. We know that it is not for everyone. It’s just a tool to send emails. There is no training or agencies that specialize in managing it. You just go in, get the thing done, and then move on.</p>
 
-    <p>What you DO gain with idiosync is a clearer head, free of distractions, so you can focus on the strategy, content, and copywriting that makes email such a good marketing channel.</p>
+    <p>At first, we didn’t add AI because in general AI makes us think less. But when using this to run a successful BFCM campaign this year (what a time to test out a new platform...whew), it was clear that having AI move around a few sections was easier than editing HTML and better than a visual builder.</p>
+
+    <p>It’s a solid set up.</p>
+
+    <p>Our hope with idiosync is that you gain a clearer head, free of distractions, so you can focus on the strategy and copywriting that makes email such a good marketing channel instead of managing a behemoth.</p>
 
     <p>Don’t hesitate to ask us for help. We are marketers too.</p>
 
@@ -580,12 +540,35 @@
     <p class="signoff">— Shep</p>
   </section>
 
+  <!-- The beta box, the page's closing ask (moved here 2026-12-11 from the
+       fixed rail at the top right). See the CSS for why it is a white box
+       and not a second filled button. -->
+  <section class="beta-section wrap">
+    <div class="beta" id="beta">
+      <p class="beta-title">I wanna be a beta tester</p>
+      <form class="beta-form" id="beta-form" novalidate>
+        <input type="email" id="beta-email" name="email" autocomplete="email"
+               placeholder="you@yourshop.com" aria-label="Your email address" required>
+        <!-- Honeypot. Hidden from sight and from the tab order, and named
+             something a bot will want to fill in. A real person cannot
+             reach it; anything that does is not a person, and the script
+             drops the submission without saying so. It is `aria-hidden`
+             AND `tabindex="-1"` so a screen reader user never lands in it
+             by accident. Do not add a label. -->
+        <input type="text" class="beta-hp" name="company" tabindex="-1"
+               autocomplete="off" aria-hidden="true">
+        <button type="submit" class="beta-send">Send</button>
+      </form>
+      <p class="beta-note" id="beta-note" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>&copy; 2026 idiosync</span>
-    <span><a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="templates.html">A little inspo</a> &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Privacy</a></span>
+    <span><a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Privacy</a></span>
   </div>
 </footer>
 
@@ -605,23 +588,11 @@
 (function () {
   var BETA_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwsOxDZJt9btzZ47Xeax1Y1ETJ4Bn7npWPrsiTFa_KphpCjLJy6FQSqUKNdL3lMZwbH/exec';
 
-  var box    = document.getElementById('beta');
-  var toggle = box.querySelector('.beta-toggle');
   var form   = document.getElementById('beta-form');
   var email  = document.getElementById('beta-email');
   var note   = document.getElementById('beta-note');
   var send   = form.querySelector('.beta-send');
   var hp     = form.querySelector('.beta-hp');
-
-  /* Open/close is a data attribute so the CSS owns the animation; the
-     button only reports state. The panel is always open above 920px --
-     the toggle is display:none there and never fires. */
-  toggle.addEventListener('click', function () {
-    var open = box.dataset.open !== 'true';
-    box.dataset.open = open ? 'true' : 'false';
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) email.focus();
-  });
 
   function say(msg) { note.textContent = msg; }
 

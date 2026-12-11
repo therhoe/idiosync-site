@@ -43,7 +43,10 @@ plane = plane.resize((pw, ph), Image.LANCZOS)
 card.paste(plane, (W - pw + 50, H - ph + 20), plane)
 
 wordmark = ImageFont.truetype(str(FONT), 40)
-headline = ImageFont.truetype(str(FONT), 76)
+# 64, not the 76 it was at until 2026-12-11: Shep's new headline needs
+# three lines where the old one needed two, and at 76 the third line ran
+# into the plane.
+headline = ImageFont.truetype(str(FONT), 64)
 
 # Mark beside the wordmark, same pairing as the header: the logo carries no
 # lettering, so the name has to be set.
@@ -55,11 +58,20 @@ card.paste(logo, (MARGIN, MARGIN), logo)
 draw.text((MARGIN + lw + 18, MARGIN + lh / 2), "idiosync",
           font=wordmark, fill=INK, anchor="lm")
 
-# Shep's headline, wrapped by hand -- two lines, broken where he would
-# pause. Measured, not guessed: the face is wide and a third line would
-# collide with the plane.
-for i, line in enumerate(["An under-complicated", "email service"]):
-    draw.text((MARGIN, 250 + i * 92), line, font=headline, fill=INK)
+# Shep's headline, wrapped by hand -- broken where he would pause.
+# Measured, not guessed: the face is wide and the plane occupies the
+# bottom-right corner, so the assert below is the actual check. If it
+# trips, drop the size or rewrap -- don't move the plane, which is placed
+# for its trail (see above).
+LINES = ["idiosync is a lean", "email marketing", "machine"]
+for i, line in enumerate(LINES):
+    y = 230 + i * 78
+    draw.text((MARGIN, y), line, font=headline, fill=INK)
+    right = MARGIN + draw.textlength(line, font=headline)
+    bottom = y + 78
+    if bottom > H - ph + 20:                      # this line reaches the
+        assert right < W - pw + 50, (             # plane's band
+            f"headline line {i+1} runs into the plane")
 
 out = ROOT / "assets" / "social-card.png"
 card.save(out, optimize=True)
