@@ -51,10 +51,10 @@
        can. A page that then asked you to compare three cards and a price
        would be arguing with it.
 
-       There are exactly two things to click in the body, and both are the
-       same ask twice over: "Install on Shopify" in the hero, and the beta
-       box under the letter. Nothing else. A third thing added here has to
-       beat "nothing", which is a higher bar than it sounds.
+       There are exactly two things to click in the body: "Install on
+       Shopify" in the hero, and Shep's address at the foot of the letter.
+       Nothing else, and no script on the page at all. A third thing added
+       here has to beat "nothing", which is a higher bar than it sounds.
 
        Tokens are lifted from the app UI (`idio UI/index.html`) so the site
        and the app read as one thing: Shopify-adjacent greys, #303030 ink.
@@ -106,16 +106,14 @@
       --control-height: 44px;
       /* The header's full height: 14px padding, a 44px row, 14px padding,
          the 1px rule. That 44px used to be the install pill; with the pill
-         gone .bar holds the row open at --control-height instead, so this
-         number did NOT change when the pill came off and the beta box did
-         not move. Keeping the height was the point -- letting the header
-         collapse to the wordmark would have dragged the rule and the box
-         up with it for no reason anyone asked for.
+         gone .bar holds the row open at --control-height instead, so the
+         number did not change when the pill came off.
 
-         The beta box hangs one more 14px below the rule, so it clears the
-         line by exactly as much as the row above does. All three numbers
-         move together -- change the bar's padding or the row height and
-         these have to follow. */
+         It was load-bearing while the beta box was pinned below the rule
+         at --header-h + 14px: letting the header collapse to the wordmark
+         would have dragged the rule and the box up with it. The box went
+         into the flow and then away entirely, so this is now only an even
+         header -- worth keeping, with nothing hanging off it. */
       --header-h: 73px;
       /* The face has ONE weight. Anything asking for bold gets a
          browser-synthesized smear, so nothing on this page sets a weight
@@ -172,8 +170,8 @@
          sitting in the row; with the pill gone the tallest thing left is
          the wordmark and the header would have collapsed to ~61px,
          dragging the rule up with it. (The beta box used to be pinned to
-         that rule, which is what made the collapse worth preventing; the
-         box is in the flow now, but the even header is worth keeping.)
+         that rule, which is what made the collapse worth preventing. The
+         box is gone; the even header is still worth keeping.)
          Border-box, so this is the whole 14 + 44 + 14 + 1. */
       min-height: var(--header-h);
       border-bottom: 1px solid var(--border);
@@ -361,94 +359,51 @@
       .site-nav a.nav-link { display: none; }
     }
 
-    /* --- the beta box --------------------------------------------------
-       Shep's call, 2026-10-23; moved into the flow on 2026-12-11.
+    /* --- the closing note ----------------------------------------------
+       The page's one ask, 2026-12-11 (second pass). It was a beta signup
+       form -- an email field and a Send button posting to a Google Sheet
+       via Apps Script -- until Shep decided he did not want to collect
+       addresses at all. A line of writing and a mailto does the same job
+       and keeps no list.
 
-       It used to be a panel fixed to the top right, one gap below the
-       header rule, that collapsed to "beta tester?" and a chevron below
-       920px. It is now the last thing on the page, under the letter --
-       which is where the ask belongs: you read the argument, and then you
-       are asked. That also took three things with it: the fixed rail, the
-       920px collapse, and the measured 150px closed width. All of it is in
-       git at 0094bbf if the floating version is ever wanted back.
+       That removal took the Apps Script endpoint, the honeypot, the
+       failure/fallback handling and the page's only script block with it,
+       so index.html now runs no JavaScript whatsoever. The form is in git
+       at `4aec3ca` if a real signup is ever wanted back;
+       `.claude/scripts/beta-signups.gs` is still in the repo, and the
+       deployment behind it is still live and now receives nothing.
 
-       Still deliberately NOT a black pill. The hero's install button is
-       the site's one filled thing; a second one here would have the page
-       asking twice, loudly. White box, hairline border, Send as underlined
-       text.
-
-       Capped at 420px rather than running the letter's full 62ch measure --
-       an email field a paragraph wide looks like a form, and this is one
-       question.
+       Set like the letter, because it IS the letter's last line in every
+       way but authorship -- same measure, same ink, same size. The only
+       thing marking it is the space above it.
        ------------------------------------------------------------------ */
-    .beta-section { padding-block: 8px 0; }
-    .beta {
-      width: 420px;
-      max-width: 100%;
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      background: var(--surface);
-    }
-    .beta-title {
-      margin: 0 0 12px;
+    .closing { padding-block: 10px 0; }
+    .closing p {
+      max-width: 62ch;
+      margin: 0;
       font-size: 1.0625rem;
-      line-height: 1.4;
+      line-height: 1.72;
     }
-    .beta-form { display: flex; align-items: center; gap: 12px; }
-    .beta-form input {
-      flex: 1 1 auto;
-      min-width: 0;          /* a flex input will not shrink below its size
-                                attribute without this, and pushes Send out */
-      height: 40px;
-      padding: 0 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;  /* inputs do not inherit the page face */
-      font-size: 0.95rem;
-    }
-    .beta-form input::placeholder { color: var(--text); opacity: .45; }
-    /* The honeypot -- see the note on it in the markup. Pushed out of the
-       viewport rather than `display: none`, because the cruder bots skip
-       fields that are display:none and fill in everything else. Absolute,
-       so it also leaves the form's flex row entirely. */
-    .beta-hp {
-      position: absolute;
-      left: -9999px;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .beta-form input:focus-visible,
-    .beta-send:focus-visible {
-      outline: 2px solid var(--ink);
-      outline-offset: 1px;
-    }
-    .beta-send {
-      flex: 0 0 auto;
-      padding: 0;
-      border: 0;
-      background: none;
-      color: inherit;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 500;
+    .closing a {
       text-decoration: underline;
       text-underline-offset: 4px;
       text-decoration-thickness: 1px;
-      cursor: pointer;
+      /* No `white-space: nowrap` here, even though an unbroken address is
+         what we want. An address has no spaces, so it is already one
+         unbreakable word by default -- nowrap adds nothing and takes away
+         the browser's last resort. MEASURED at 320px: the address renders
+         280px wide in a 284px column. Four pixels. A reader on a larger
+         base font blows through that, and with nowrap the whole page
+         scrolls sideways instead of just this line wrapping. So below
+         360px it is allowed to break mid-address: ugly, and much better
+         than a page you can shove off its own edge. Re-measure if the
+         address ever changes. */
+      overflow-wrap: normal;
     }
-    .beta-send:hover { text-decoration-thickness: 2px; }
-    /* Empty until the form says something, so it takes no room at rest. */
-    .beta-note {
-      margin: 10px 0 0;
-      font-size: 0.85rem;
-      line-height: 1.4;
+    @media (max-width: 360px) {
+      .closing a { overflow-wrap: anywhere; }
     }
-    .beta-note:empty { display: none; }
+    .closing a:hover { text-decoration-thickness: 2px; }
 
     @media (max-width: 420px) {
       .site-header .bar { gap: 10px; }
@@ -540,27 +495,15 @@
     <p class="signoff">— Shep</p>
   </section>
 
-  <!-- The beta box, the page's closing ask (moved here 2026-12-11 from the
-       fixed rail at the top right). See the CSS for why it is a white box
-       and not a second filled button. -->
-  <section class="beta-section wrap">
-    <div class="beta" id="beta">
-      <p class="beta-title">I wanna be a beta tester</p>
-      <form class="beta-form" id="beta-form" novalidate>
-        <input type="email" id="beta-email" name="email" autocomplete="email"
-               placeholder="you@yourshop.com" aria-label="Your email address" required>
-        <!-- Honeypot. Hidden from sight and from the tab order, and named
-             something a bot will want to fill in. A real person cannot
-             reach it; anything that does is not a person, and the script
-             drops the submission without saying so. It is `aria-hidden`
-             AND `tabindex="-1"` so a screen reader user never lands in it
-             by accident. Do not add a label. -->
-        <input type="text" class="beta-hp" name="company" tabindex="-1"
-               autocomplete="off" aria-hidden="true">
-        <button type="submit" class="beta-send">Send</button>
-      </form>
-      <p class="beta-note" id="beta-note" role="status" aria-live="polite"></p>
-    </div>
+  <!-- Shep's, 2026-12-11. Replaces the beta signup form: he would rather
+       people wrote to him than join a list. The address is written out in
+       full on purpose -- it is the point of the sentence, so there is
+       nothing to gain by assembling it in script the way the old form did.
+       It is scrapeable, and that is the trade he made. Shep typed it with
+       one "m" in "ecommerce"; corrected here, since a wrong address is the
+       one typo that breaks the thing it is for. -->
+  <section class="closing wrap">
+    <p>Send a quick note to <a href="mailto:shep@therealheroesofecommerce.com">shep@therealheroesofecommerce.com</a> if you want to give it a test run.</p>
   </section>
 
 </main>
@@ -571,113 +514,6 @@
     <span><a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy-policy.html">Privacy</a></span>
   </div>
 </footer>
-
-<script>
-/* The beta box.
-
-   Signups go to a Google Sheet, via an Apps Script web app. The script is
-   kept in `.claude/scripts/beta-signups.gs` -- that file is the source of
-   record and has the setup and redeploy steps in its header. The copy
-   that actually runs lives in Google.
-
-   `BETA_ENDPOINT` is the deployed /exec URL. It is public by necessity --
-   a static page cannot hold a secret -- so it is not a credential and
-   there is nothing to leak by having it here; see the honeypot. If it is
-   ever emptied, the form falls back to opening the visitor's mail client,
-   which works and collects nothing. */
-(function () {
-  var BETA_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwsOxDZJt9btzZ47Xeax1Y1ETJ4Bn7npWPrsiTFa_KphpCjLJy6FQSqUKNdL3lMZwbH/exec';
-
-  var form   = document.getElementById('beta-form');
-  var email  = document.getElementById('beta-email');
-  var note   = document.getElementById('beta-note');
-  var send   = form.querySelector('.beta-send');
-  var hp     = form.querySelector('.beta-hp');
-
-  function say(msg) { note.textContent = msg; }
-
-  /* The address is assembled rather than written into the markup, so it is
-     not sitting in the page source for a scraper to lift. */
-  function mailtoHref(value) {
-    return 'mailto:' + ['shep', 'therealheroesofecommerce.com'].join('@') +
-      '?subject=' + encodeURIComponent('idiosync beta tester') +
-      '&body=' + encodeURIComponent('I wanna be a beta tester.\n\n' + value + '\n');
-  }
-
-  /* When the post fails there is nothing useful the visitor can do about
-     it, so hand them the other route rather than asking them to try again
-     into the same hole. Built as DOM nodes, not an HTML string -- `value`
-     is whatever they typed. */
-  function sayWithFallback(msg, value) {
-    say(msg + ' ');
-    var a = document.createElement('a');
-    a.href = mailtoHref(value);
-    a.textContent = 'Email us instead';
-    note.appendChild(a);
-  }
-
-  var sending = false;
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (sending) return;
-
-    var value = email.value.trim();
-
-    /* The honeypot is invisible and out of the tab order, so a human
-       cannot have filled it. Say the same thing a success says: a bot
-       told it was caught is a bot that comes back differently. */
-    if (hp && hp.value) {
-      form.reset();
-      say('You’re on the list. Thanks.');
-      return;
-    }
-
-    /* `novalidate` on the form, so this is the only check in the browser.
-       Deliberately loose -- a shape test, not a rulebook. Anything
-       stricter rejects real addresses. The Apps Script checks again,
-       because this one is a courtesy to the typist, not a gate. */
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
-      say('That address looks off — mind checking it?');
-      email.focus();
-      return;
-    }
-
-    /* No endpoint pasted in yet. */
-    if (!BETA_ENDPOINT) {
-      window.location.href = mailtoHref(value);
-      say('Opening your mail app…');
-      return;
-    }
-
-    sending = true;
-    send.disabled = true;
-    say('Sending…');
-
-    fetch(BETA_ENDPOINT, {
-      method: 'POST',
-      /* text/plain keeps this a "simple" request, so the browser sends no
-         CORS preflight. That matters: an Apps Script web app does not
-         answer OPTIONS, so a preflight fails the request outright and the
-         JSON never leaves. The script reads the raw body and parses it
-         itself, so the header is a lie about the content on purpose. */
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ email: value, source: 'idiosync.site' })
-    }).then(function (r) {
-      return r.json();
-    }).then(function (data) {
-      if (!data || !data.ok) throw new Error(data && data.error || 'rejected');
-      form.reset();
-      say('You’re on the list. Thanks.');
-    }).catch(function () {
-      sayWithFallback('That didn’t send.', value);
-    }).then(function () {
-      sending = false;
-      send.disabled = false;
-    });
-  });
-})();
-</script>
 
 </body>
 </html>

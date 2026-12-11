@@ -17,7 +17,7 @@ That pitch constrains the site, not just the copy. **A page that oversells
 contradicts the product on sight.**
 
 As of 2026-12-11 the homepage is **a two-column hero, a rule, and Shep's
-letter**, ending in the beta box. It is not a marketing page — the feature cards, the not-list and
+letter**, ending in one line of Shep's with his email address in it. It is not a marketing page — the feature cards, the not-list and
 the pricing panel were all deleted, because the letter argues for an app you
 leave as fast as you can and a page of cards to compare would be arguing
 back. Anything you want to add has to beat *nothing*, which is a higher bar
@@ -57,9 +57,9 @@ than it sounds. Concretely, the homepage has:
 - one typeface: **Bryndan Write**, self-hosted. See "Type" below.
 - nothing animated beyond hover transitions
 - **exactly two things to click in the body** (2026-12-11): the
-  "Install on Shopify" button in the hero, and the beta box under the
-  letter. Both are the same ask twice over — once before you read, once
-  after. A third is a thing to argue about, not a thing to add.
+  "Install on Shopify" button in the hero, and Shep's address at the foot
+  of the letter. Once before you read, once after. A third is a thing to
+  argue about, not a thing to add. **The page carries no JavaScript.**
   **The install button has no destination.** It points at `#install`,
   which goes nowhere, because idiosync has no App Store listing yet. Shep
   asked for the button anyway on 2026-12-11, having removed every install
@@ -221,7 +221,8 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
   That allowance belonged to the black header pill until 2026-10-24 and
   went unspent after it; `.btn-install` spends it now. There is exactly
   one — if a second filled button turns up anywhere on the site, one of
-  them is wrong, and the beta box is not it. See the beta box section.
+  them is wrong. The closing note is text and a mailto, not a button, and
+  that is the right shape for it — see the closing-note section.
 - **The plane appears twice** — header mark and hero drawing, the same
   artwork with and without the dashed trail. Deliberate for now; if it
   starts reading as a repeat, the hero drawing is the one to cut, not the
@@ -234,7 +235,7 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
 
 - `index.html` — homepage. Inline `<style>` with the token block at the
   top. Sections: hero (headline, sub, install button, drawing), the
-  `.hero-divider` rule, the letter, the beta box, footer.
+  `.hero-divider` rule, the letter, the closing note, footer. No script.
 - `templates.html` — "A little inspo" (2026-10-14). **Unlisted since
   2026-12-11** — see below. Six example emails, each with a *Copy prompt*
   button. The **file name stays `templates.html`** even though the page is
@@ -252,88 +253,68 @@ than body copy — this is reading, not scanning. Shep's one-line beats
 ("Together.") are their own `<p>`, not `<br>`s, so they keep their air on a
 phone.
 
-## The beta box
+## The closing note (and the beta box that was there)
 
-Added 2026-10-23, Shep's call. **Moved into the flow on 2026-12-11**:
-it is now the last thing on the homepage, under the letter — "I wanna be a
-beta tester" and an email field, as the page's closing ask. That is where
-the ask belongs: you read the argument, and then you are asked.
+The homepage's one ask is a sentence at the foot of the letter:
+**"Send a quick note to shep@therealheroesofecommerce.com if you want to
+give it a test run."** Shep's, 2026-12-11. It is set like the letter —
+same 62ch measure, same ink, same size — because it is the letter's last
+line in every way but authorship. The only thing marking it is the space
+above it.
 
-It used to be a panel fixed to the top right, one header-padding below the
-header rule, that stayed put as the letter scrolled past. Moving it
-retired three things with it — the `.beta-rail` fixed wrapper, the 920px
-collapse to "beta tester?" and a chevron, and the measured 150px closed
-width — along with the toggle button and its script. All of it is in git
-at `0094bbf` if the floating version is ever wanted back.
+Shep typed the address with one "m" in "ecommerce" and it is corrected
+here. That is the one typo worth fixing without asking: a wrong address
+breaks the only thing the sentence is for.
+
+**The address is written out in full, and that is a knowing trade.** The
+old form assembled it in script so a scraper couldn't lift it; here the
+address *is* the sentence, so there is nothing to hide behind. It will be
+scraped. Shep chose the plain line anyway.
+
+**No `white-space: nowrap` on it**, though an unbroken address is what
+you want. An address has no spaces, so it is already one unbreakable word
+— nowrap adds nothing and removes the browser's last resort. Measured at
+320px: the address is 280px wide in a 284px column. Four pixels. Below
+360px it is allowed to break mid-address, because a page you can shove
+sideways is worse than an ugly wrap. **Re-measure if the address ever
+changes.**
+
+**index.html now runs no JavaScript at all.** That is new as of
+2026-12-11 and worth protecting.
+
+### What came out, and what is still live in Google
+
+There was a beta signup box from 2026-10-23 to 2026-12-11 — "I wanna be
+a beta tester" and an email field. It was a panel fixed to the top right
+that collapsed to "beta tester?" and a chevron below 920px; on
+2026-12-11 it moved into the flow under the letter, and later the same
+day Shep decided he did not want to collect addresses at all. Removing
+it took the `.beta-rail` wrapper, the 920px collapse, the measured 150px
+closed width, the honeypot, the failure/fallback handling and the page's
+only script block. **It is all in git at `4aec3ca`** if a real signup is
+ever wanted back.
+
+**The Google side was not torn down, and it is still reachable.**
+`.claude/scripts/beta-signups.gs` is still in the repo and the Apps
+Script web app is still deployed and still public — the page no longer
+posts to it, but the `/exec` URL accepts anything anyone sends it, and
+the honeypot that used to filter that went out with the form. The URL is
+in git history, so "nobody knows it" is not a defence. **Archive the
+deployment** (Apps Script → Deployments → archive) unless the form is
+coming back; the sheet keeps whatever it already collected either way.
+
+The setup notes, the Workspace 403 detour, the `text/plain` CORS trick
+and the honeypot reasoning are all in that `.gs` file's header and in git
+at `4aec3ca` — worth reading before rebuilding any of this, because each
+one of them cost something to find.
 
 **`--header-h` is still 73px** — 14 + a 44px row + 14 + the 1px rule —
-and `.site-header .bar` still carries `min-height: var(--header-h)` on all
-three pages: **the bar IS the token, by definition, at every width.** That
-floor existed to stop the header collapsing to the wordmark (~61px) when
-the install pill came off and dragging the pinned beta box up with it. The
-box is no longer pinned to anything, so the floor is now just an even
-header — worth keeping, but no longer load-bearing. `--beta-top` is gone.
-
-**It is still not a filled button, deliberately.** The hero's "Install on
-Shopify" is the site's one filled thing as of 2026-12-11; a second one
-here would have the page asking twice, loudly, and the box is the quieter
-of the two asks on purpose. White box, hairline border, underlined Send.
-If this ever changes it is Shep's call, not a tidy-up.
-
-**Capped at 420px wide**, not the letter's full 62ch measure — an email
-field a paragraph wide looks like a form, and this is one question. It
-runs full width below that.
-
-**Signups go to a Google Sheet**, through an Apps Script web app (Shep's
-call, 2026-10-23, after weighing Formspree — free tier caps at 50/month
-and the list would live on someone else's server). The script is
-`.claude/scripts/beta-signups.gs`; that file is the source of record and
-carries the setup steps in its header, but **the copy that runs lives in
-Google**, so editing the file here changes nothing until it is pasted in
-and redeployed as a new version. A plain Save in the Apps Script editor
-does not update what the deployed URL serves — that is the most common
-way this looks broken when it isn't.
-
-**It is live and collecting** (2026-10-23). `BETA_ENDPOINT` in
-`index.html` holds the deployed `/exec` URL; a signup appends a row and
-the page says so. Emptying the constant falls back to opening the
-visitor's mail client, which works and collects nothing.
-
-**Getting there took a detour worth recording.** The deployment read
-"Who has access: Anyone" and still returned 403 Access Denied to every
-anonymous request, because the Workspace domain
-(therealheroesofecommerce.com, Google MX) blocks public access above the
-script's own setting — nothing inside Apps Script can override it. If this
-ever returns, the symptom is a 403 with `<title>Access Denied</title>` on
-a plain GET of the `/exec` URL, and the fix is in the Workspace admin
-console under Drive and Docs → Sharing settings, not in the script. The
-fallback, if that is ever locked down again, is to own the script from a
-personal Google account instead.
-
-**The POST sends `Content-Type: text/plain` and that is deliberate.** It
-is JSON in the body, and the Apps Script parses it itself. A real
-`application/json` header makes the browser send a CORS preflight, Apps
-Script does not answer `OPTIONS`, and the request dies before the data
-leaves. Don't "fix" the header.
-
-**Failure is visible, not swallowed.** If the post fails — Google down, a
-redeploy in progress, the URL archived — the box says so and offers a
-mailto link rather than claiming success. The typed address is kept so
-nobody retypes it. Worth preserving: the tempting shortcut here is
-`mode: 'no-cors'`, which makes every response opaque and so makes every
-failure look like a success.
-
-**The endpoint is public and there is a honeypot because of it.** A static
-page cannot hold a secret, so anyone who views source can post to the
-sheet. The form carries a hidden, un-tabbable `company` field; anything
-that fills it gets the success message and is silently dropped. The script
-also shape-checks the address and dedupes case-insensitively. If it ever
-does get flooded, archive the deployment and deploy a fresh URL.
-
-**The homepage only.** Neither `pricing.html` nor `templates.html` has
-the box. That mattered more when it floated on one page and not the
-others; now it is simply a section the homepage has. Adding it elsewhere
-means copying the CSS, the markup and the script into that file.
+and `.site-header .bar` still carries `min-height: var(--header-h)` on
+all three pages: **the bar IS the token, by definition, at every width.**
+That floor existed to stop the header collapsing to the wordmark (~61px)
+when the install pill came off and dragging the pinned beta box up with
+it. Nothing hangs off the rule any more, so it is now just an even
+header — worth keeping, no longer load-bearing. `--beta-top` is gone.
 
 ## A little inspo
 
