@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
 
+# The six raw email bodies behind the (unlisted) inspo page. They are
+# fragments, not pages -- full of literal {{ variable }} placeholders --
+# and they cannot carry `sitemap: false` because front matter would make
+# Jekyll eat those placeholders. So they are kept out here instead.
+# NOTE: templates.html itself is deliberately NOT disallowed. It relies on
+# `noindex`, and a crawler told not to fetch it would never read that.
+Disallow: /templates/
+
 Sitemap: https://idiosync.site/sitemap.xml
