@@ -22,7 +22,7 @@ sitemap: false
        meta description above -- change one, change the other.
        assets/social-card.png is drawn by .claude/scripts/build-social-card.py:
        1200x630, the hero plane and the headline on opaque white. Every page
-       shares the one card; a per-page image would be three things to keep
+       shares the one card; a per-page image would be four things to keep
        in sync for a thumbnail nobody studies. URLs must be ABSOLUTE -- a
        scraper does not resolve relative paths. -->
   <meta property="og:type" content="website">
@@ -92,7 +92,7 @@ sitemap: false
       --control-height: 44px;
       /* The header's full height: 14px padding, a 44px row, 14px padding,
          the 1px rule. .bar holds itself open to exactly this, so the
-         header is the same height on all three pages and at every width.
+         header is the same height on all five pages and at every width.
          It used to be the install pill that filled the row; the pill came
          off on 2026-10-24 and the height deliberately stayed. index.html
          pins its fixed beta box to this number too. */
@@ -129,7 +129,7 @@ sitemap: false
          2026-10-24 that height came from the 44px install pill sitting in
          the row; without it the header would collapse to the wordmark and
          sit shorter than the homepage's. Border-box, so this is the whole
-         14 + 44 + 14 + 1. Same line on all three pages. */
+         14 + 44 + 14 + 1. Same line on all five pages. */
       min-height: var(--header-h);
       border-bottom: 1px solid var(--border);
     }
@@ -311,9 +311,10 @@ sitemap: false
        left the header a bare wordmark at every phone width. 340px is a
        safety net for the narrowest screens and for a larger base font,
        not a fit the layout needs. Since 2026-12-11 "A little inspo" is
-       gone and "Pricing" is the only link left, so this is pure safety
-       net; the footer carries it either way. Same breakpoint and same
-       reasoning on all three pages -- change one, change all three. */
+       gone; "Strategy" joined "Pricing" on 2026-12-16, so the row is two
+       links again -- measured at 345px they leave 82px of slack, so this
+       is still a safety net; the footer carries both either way. Same breakpoint and same
+       reasoning on all five pages -- change one, change all five. */
     @media (max-width: 340px) {
       .site-nav a.nav-link { display: none; }
     }
@@ -321,6 +322,7 @@ sitemap: false
       .site-header .bar { gap: 10px; }
       .brand { gap: 7px; font-size: 1.05rem; }
       .brand img { height: 20px; }
+      .site-nav { gap: 14px; }
     }
   </style>
 </head>
@@ -334,6 +336,7 @@ sitemap: false
         <span>idiosync</span>
       </a>
       <nav class="site-nav">
+        <a class="nav-link" href="strategy.html">Strategy</a>
         <a class="nav-link" href="pricing.html">Pricing</a>
       </nav>
     </div>
@@ -372,7 +375,7 @@ sitemap: false
 <footer>
   <div class="wrap">
     <span>&copy; 2026 idiosync</span>
-    <span><a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span>
+    <span><a href="strategy.html">Strategy</a> &nbsp;&middot;&nbsp; <a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 

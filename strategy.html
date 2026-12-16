@@ -1,0 +1,991 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Strategy — idiosync</title>
+  <meta name="description" content="A walkthrough that gets a non-marketer to a working email automation strategy in about ten minutes. Pick your automations, say what each email is for, and go.">
+  <link rel="canonical" href="https://idiosync.site/strategy.html">
+  <!-- Link preview. Nothing here is inferred: without og: tags Facebook,
+       LinkedIn, Slack and X each guess differently, and X shows no image
+       at all. The title and description below MIRROR the <title> and
+       meta description above -- change one, change the other.
+       assets/social-card.png is drawn by .claude/scripts/build-social-card.py:
+       1200x630, the hero plane and the headline on opaque white. Every page
+       shares the one card; a per-page image would be four things to keep
+       in sync for a thumbnail nobody studies. URLs must be ABSOLUTE -- a
+       scraper does not resolve relative paths. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="idiosync">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Strategy — idiosync">
+  <meta property="og:description" content="A walkthrough that gets a non-marketer to a working email automation strategy in about ten minutes. Pick your automations, say what each email is for, and go.">
+  <meta property="og:url" content="https://idiosync.site/strategy.html">
+  <meta property="og:image" content="https://idiosync.site/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hand-drawn paper plane beside the words “idiosync is a lean email marketing machine”.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Strategy — idiosync">
+  <meta name="twitter:description" content="A walkthrough that gets a non-marketer to a working email automation strategy in about ten minutes. Pick your automations, say what each email is for, and go.">
+  <meta name="twitter:image" content="https://idiosync.site/assets/social-card.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preload" href="assets/fonts/bryndan-write.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* ====================================================================
+       Strategy. A public-facing sample of the app's onboarding, so a
+       merchant can see what they would be doing before they install, and
+       so the dev has a working reference to build against.
+
+       IT IS THE PRICING PAGE'S ARRANGEMENT, DELIBERATELY: Bryndan for the
+       headline, the paragraph and the chrome; the machine's UI sans for
+       everything inside a panel. The split is panel / not-panel, exactly
+       as on pricing.html -- a drawn face is right for a letter and wrong
+       for a form you are filling in. Don't let the boundary drift.
+
+       WHY A QUESTIONNAIRE DOESN'T CONTRADICT THE PRODUCT: it is the same
+       argument as the inspo page. This removes a hurdle the app keeps on
+       purpose (you write your own strategy; nothing writes it for you) --
+       it is documentation of a process, not a feature bolted on. It holds
+       as long as it stays FOUR automation types and TWO questions per
+       email. Add scoring, benchmarks, "recommended for your industry" or
+       a fifth type and it becomes the thing the product refuses to be.
+
+       NO FILLED BUTTONS. The site's one allowance is spent on the hero's
+       install button (CLAUDE.md), so every control here -- including the
+       primary one at each step -- is a hairline border, and "chosen" is a
+       second ring in the ink rather than a fill. That is the pricing
+       page's preset idiom and this page uses nothing else.
+
+       NOTHING IS SAVED. There is no backend behind this page and no
+       localStorage either; it is a sample, and a page that silently
+       remembered your answers would be making a promise the site can't
+       keep. The review step hands the whole thing back as text you can
+       copy out, which is the honest version of "saving".
+
+       Chrome (tokens, header, footer, the narrow-header fixes) is copied
+       from index.html, templates.html and pricing.html, which is the
+       arrangement CLAUDE.md describes and dislikes: a Jekyll layout is
+       the right fix and cannot be eyeballed on the static preview server.
+       FIVE files now (index, templates, pricing, privacy, strategy), so the
+       next header change touches five.
+       ==================================================================== */
+
+    @font-face {
+      font-family: "Bryndan Write";
+      src: url("assets/fonts/bryndan-write.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-sub: #fafafa;
+      --border: #e3e3e3;
+      --border-strong: #d6d6d6;
+      --text: #303030;          /* one ink, site-wide. No muted grey. */
+      --ink: #303030;
+      --ink-text: #ffffff;
+      --radius: 12px;
+      --maxw: 1040px;
+      --gutter: 24px;
+      --control-height: 44px;
+      /* The header's full height: 14px padding, a 44px row, 14px padding,
+         the 1px rule. .bar holds itself open to exactly this, so the
+         header is the same height on all five pages and at every width. */
+      --header-h: 73px;
+      --font: "Bryndan Write", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      /* Everything inside a panel is set in this, headings included. Same
+         reasoning as pricing.html: the drawn face is wide, has one weight
+         and no tabular digits, so a column of fields and figures set in
+         it does not line up. No webfont was added -- this is the
+         machine's own UI face and costs nothing to load. */
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-synthesis: none;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    p { margin: 0 0 16px; }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+
+    /* --- header: same as the other three pages ------------------------ */
+    .site-header { background: var(--bg); }
+    .site-header .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 14px;
+      /* The bar IS --header-h tall, by definition, at every width. */
+      min-height: var(--header-h);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .brand img { display: block; height: 24px; width: auto; }
+    .site-nav { display: inline-flex; align-items: center; gap: 22px; }
+    .site-nav a.nav-link {
+      font-size: 0.95rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      white-space: nowrap;
+    }
+    .site-nav a.nav-link:hover { text-decoration-thickness: 2px; }
+
+    /* --- intro: Bryndan, like the pricing page's ---------------------- */
+    .intro { padding-block: 64px 0; }
+    .intro h1 {
+      max-width: 22ch;
+      margin: 0 0 20px;
+      /* 400, not bold: the face ships one weight and a heavier request
+         gets drawn by smearing the outline. Scale carries the hierarchy. */
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .intro p {
+      max-width: 62ch;
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.72;
+    }
+
+    /* --- the two steps ------------------------------------------------
+       Deliberately a pair of equals, not a numbered path. People onboard
+       in the order their own head works in: strategy first, design first,
+       one and not the other, or neither today. The cards say "Step 1" and
+       "Step 2" because the app's screens do, but either one opens from
+       here and neither is a prerequisite.
+       ------------------------------------------------------------------ */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding-block: 40px 0;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      padding: 24px;
+      font-family: var(--font-ui);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+      font-size: 0.975rem;
+    }
+    .panel h2 {
+      margin: 0 0 18px;
+      font-size: 1.1rem;
+      /* The UI stack has real weights, unlike Bryndan, so panels can use
+         a genuine 600 rather than leaning on scale. */
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 1rem; font-weight: 600; }
+    .panel p { margin: 0 0 14px; }
+    .panel p:last-child { margin-bottom: 0; }
+
+    .eyebrow {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* The step cards carry their own state line -- "not started", "3
+       automations, 5 emails". It is text, not a badge or a tick: a
+       coloured pill would need a second colour and this site has one. */
+    .step-state { margin: 0; font-size: 0.9rem; }
+    .step-card .btn-row { margin-top: 18px; }
+
+    /* --- controls -----------------------------------------------------
+       One button shape for the whole page, in two states: resting is a
+       hairline border; chosen is a second ring in the ink. No fills (see
+       the note at the top of this file).
+       ------------------------------------------------------------------ */
+    .btn {
+      min-height: 38px;
+      padding: 8px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { border-color: var(--ink); }
+    /* The step's forward move. A ring, not a fill -- see the file header. */
+    .btn-go { box-shadow: inset 0 0 0 1px var(--border-strong); }
+    .btn-go:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+    /* And the way out of it, which is a plain link because skipping is
+       not a thing the page wants you to press. */
+    .btn-quiet {
+      border-color: transparent;
+      padding-inline: 4px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    .btn-quiet:hover { border-color: transparent; text-decoration-thickness: 2px; }
+    .btn:focus-visible,
+    .choice:focus-visible,
+    .qty button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 22px;
+    }
+    .btn-row .spacer { flex: 1 1 auto; }
+
+    /* The automation picker. Wide targets, because the label is the
+       question -- "Welcome" with its one line of what it is under it. */
+    .choices { display: grid; gap: 10px; }
+    .choice {
+      display: block;
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-sub);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.975rem;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+    .choice:hover { border-color: var(--border-strong); }
+    /* "Depressed when clicked", Shep's words -- the pricing page's
+       aria-pressed ring, which is the one selected-state this site has. */
+    .choice[aria-pressed="true"] {
+      border-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
+      background: var(--surface);
+    }
+    .choice .name { display: block; font-weight: 600; }
+    .choice .what { display: block; font-size: 0.9rem; }
+
+    /* How many emails in each flow. Default 1, up to 5 -- the cap is the
+       product's argument in a number: a six-email welcome flow is the
+       thing a merchant leaves this app to avoid building. */
+    .counts { display: grid; gap: 12px; }
+    .count-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .count-row:last-child { border-bottom: 0; }
+    .count-row .label { font-weight: 600; }
+    .qty { display: inline-flex; align-items: center; gap: 2px; }
+    .qty button {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: inherit;
+      font-family: inherit;
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .qty button:first-child { border-radius: 8px 0 0 8px; }
+    .qty button:last-child { border-radius: 0 8px 8px 0; }
+    .qty button[disabled] { cursor: default; opacity: 0.4; }
+    .qty .n {
+      min-width: 44px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-block: 1px solid var(--border-strong);
+      font-weight: 600;
+    }
+
+    /* One card per email in a flow. */
+    .email-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 12px;
+      background: var(--surface-sub);
+    }
+    .email-card:last-of-type { margin-bottom: 0; }
+    .email-card h4 {
+      margin: 0 0 14px;
+      font-size: 0.975rem;
+      font-weight: 600;
+    }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; margin-bottom: 6px; font-size: 0.925rem; }
+    .field textarea,
+    .field input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;   /* inputs do not inherit the page face */
+      font-size: 0.95rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .field textarea { min-height: 76px; }
+
+    .progress { margin: 0 0 16px; font-size: 0.875rem; }
+
+    /* The review. Plain rows of what you said, in the order you said it,
+       and a button that puts the lot on the clipboard -- which is this
+       page's version of saving, since there is nothing behind it. */
+    .review-flow { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .review-flow:last-of-type { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .review-flow h3 { margin-bottom: 8px; }
+    .review-email { margin: 0 0 10px; }
+    .review-email .n { font-weight: 600; }
+    .review-email .line { display: block; }
+    .copy-state { margin: 10px 0 0; font-size: 0.9rem; min-height: 1.4em; }
+
+    .note { margin: 14px 0 0; font-size: 0.85rem; line-height: 1.5; }
+
+    footer {
+      margin: 96px 0 0;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    [hidden] { display: none !important; }
+
+    /* Two step cards stop fitting side by side before the header does --
+       same 820px the pricing calculator uses, same reason. */
+    @media (max-width: 820px) {
+      .steps { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      :root { --gutter: 18px; }
+      .intro { padding-top: 48px; }
+      .panel { padding: 20px; }
+      .count-row { flex-wrap: wrap; }
+    }
+    /* Bryndan is wide, and this row is where that costs something.
+       Measured with the real face; the links drop out below 340px as a
+       safety net for the narrowest screens and for a reader running a
+       larger base font. The footer carries them either way. Same
+       breakpoint and same reasoning on all FIVE pages -- change one,
+       change all five. Measured at 345px (the first width above the cut)
+       the two links leave 82px of slack; a third would eat most of it. */
+    @media (max-width: 340px) {
+      .site-nav a.nav-link { display: none; }
+    }
+    @media (max-width: 420px) {
+      .site-header .bar { gap: 10px; }
+      .brand { gap: 7px; font-size: 1.05rem; }
+      .brand img { height: 20px; }
+      .site-nav { gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./" aria-label="idiosync home">
+        <img src="logo.png" alt="" width="486" height="240">
+        <span>idiosync</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-link" href="strategy.html">Strategy</a>
+        <a class="nav-link" href="pricing.html">Pricing</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro wrap">
+    <h1>Know what you&rsquo;re sending before you send it</h1>
+    <p>This is the onboarding you get when you install idiosync, out in the
+      open so you can see what you&rsquo;d be doing. Two steps, neither one
+      required: decide which emails send themselves and what each one is
+      for, then write down how your emails should look. Do one, do both,
+      do them backwards, or skip the lot and start writing.</p>
+  </section>
+
+  <section class="steps wrap" id="steps">
+
+    <div class="panel step-card">
+      <span class="eyebrow">Step 1</span>
+      <h2>Build an automation strategy</h2>
+      <p>Pick the emails you want sending without you, say how many are in
+        each flow, and write a line on what each one is for. About ten
+        minutes.</p>
+      <p class="step-state" id="strategy-state">Not started.</p>
+      <div class="btn-row">
+        <button class="btn btn-go" type="button" id="start-strategy">Start step 1</button>
+      </div>
+    </div>
+
+    <div class="panel step-card">
+      <span class="eyebrow">Step 2</span>
+      <h2>Flesh out your design guide</h2>
+      <p>Your colours, your type, your logo, the voice you write in &mdash;
+        written down once, so &ldquo;follow my design&rdquo; has something
+        to follow when you build a template.</p>
+      <!-- HONEST ABOUT THE STATE OF IT: step 2 is specified and not built.
+           A card that opened an empty wizard would be worse than a card
+           that says so. Replace this line and the button when the design
+           guide walkthrough lands. -->
+      <p class="step-state">Not built yet &mdash; step 1 first.</p>
+      <div class="btn-row">
+        <button class="btn" type="button" disabled>Start step 2</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==================================================================
+       Step 1. One panel per stage; the script shows one at a time. Every
+       stage carries a way forward, a way back and a way out, because the
+       whole premise is that you can leave and come back.
+       ================================================================== -->
+  <section class="wrap" id="flow" hidden aria-label="Automation strategy walkthrough">
+
+    <!-- Stage: the ask ----------------------------------------------- -->
+    <div class="panel stage" id="stage-gate" hidden>
+      <h2>Ready to build an email automation strategy?</h2>
+      <p>It takes about ten minutes, and you end up with a plan you can
+        hand to the app one email at a time. Nothing here is permanent and
+        nothing sends.</p>
+      <div class="btn-row">
+        <button class="btn btn-go" type="button" data-go="types">OK, let&rsquo;s go</button>
+        <button class="btn btn-quiet" type="button" data-go="steps">Skip for now</button>
+      </div>
+    </div>
+
+    <!-- Stage: which automations -------------------------------------- -->
+    <div class="panel stage" id="stage-types" hidden>
+      <p class="progress">Step 1 of 3</p>
+      <h2>Which emails do you want to automate?</h2>
+      <p>Click as many as you like. You can come back and add another one
+        any time.</p>
+
+      <div class="choices" id="type-choices">
+        <!-- The four automations the app has. FOUR, flat: a fifth type
+             here is the template-library mistake in a different costume.
+             The keys are what the script reads; the copy under each name
+             is the whole explanation a non-marketer needs. -->
+        <button class="choice" type="button" data-type="welcome" aria-pressed="false">
+          <span class="name">Welcome</span>
+          <span class="what">Someone subscribes. This is the first thing they hear from you.</span>
+        </button>
+        <button class="choice" type="button" data-type="abcart" aria-pressed="false">
+          <span class="name">Abandoned cart</span>
+          <span class="what">They put something in the cart and left without buying.</span>
+        </button>
+        <button class="choice" type="button" data-type="postpurchase" aria-pressed="false">
+          <span class="name">Post-purchase</span>
+          <span class="what">They bought. This is what comes after the receipt.</span>
+        </button>
+        <button class="choice" type="button" data-type="custom" aria-pressed="false">
+          <span class="name">Custom</span>
+          <span class="what">Something else that should send itself. You name the trigger.</span>
+        </button>
+      </div>
+
+      <!-- Custom is the one type that cannot be explained by its name, so
+           it asks for one. Shown only when Custom is pressed. -->
+      <div class="field" id="custom-name-field" hidden style="margin-top:16px;">
+        <label for="custom-name">What sets your custom automation off?</label>
+        <input id="custom-name" type="text" autocomplete="off"
+               placeholder="e.g. 60 days after a purchase, or when a back-in-stock item ships">
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-go" type="button" id="types-next" data-go="counts" disabled>Continue</button>
+        <span class="spacer"></span>
+        <button class="btn btn-quiet" type="button" data-go="steps">Save for later</button>
+      </div>
+    </div>
+
+    <!-- Stage: how many emails in each --------------------------------- -->
+    <div class="panel stage" id="stage-counts" hidden>
+      <p class="progress">Step 2 of 3</p>
+      <h2>Will these be single emails, or more than one?</h2>
+      <p>One is a fine answer and it is the one most shops should give.
+        Five is the ceiling on purpose.</p>
+
+      <div class="counts" id="count-rows"></div>
+
+      <div class="btn-row">
+        <button class="btn" type="button" data-go="types">Back</button>
+        <button class="btn btn-go" type="button" data-go="emails">Continue</button>
+        <span class="spacer"></span>
+        <button class="btn btn-quiet" type="button" data-go="steps">Save for later</button>
+      </div>
+    </div>
+
+    <!-- Stage: a card per email ---------------------------------------- -->
+    <div class="panel stage" id="stage-emails" hidden>
+      <p class="progress">Step 3 of 3</p>
+      <h2>What is each email for?</h2>
+      <p>Two lines each. Not the copy &mdash; the point. The app writes
+        from this later; you are deciding, not drafting.</p>
+
+      <div id="email-cards"></div>
+
+      <div class="btn-row">
+        <button class="btn" type="button" data-go="counts">Back</button>
+        <button class="btn btn-go" type="button" data-go="review">See the plan</button>
+        <span class="spacer"></span>
+        <button class="btn btn-quiet" type="button" data-go="steps">Save for later</button>
+      </div>
+    </div>
+
+    <!-- Stage: the plan ------------------------------------------------ -->
+    <div class="panel stage" id="stage-review" hidden>
+      <h2>Your automation strategy</h2>
+      <div id="review-body"></div>
+      <div class="btn-row">
+        <button class="btn" type="button" data-go="emails">Back</button>
+        <button class="btn btn-go" type="button" id="copy-plan">Copy the plan</button>
+        <span class="spacer"></span>
+        <button class="btn btn-quiet" type="button" data-go="steps">Done</button>
+      </div>
+      <p class="copy-state" id="copy-state" role="status" aria-live="polite"></p>
+      <!-- Say it plainly rather than letting someone find out: this page
+           is a sample and keeps nothing. In the app this step is where
+           the strategy gets written to the shop. -->
+      <p class="note">This page doesn&rsquo;t save anything &mdash; it&rsquo;s a
+        sample of the app&rsquo;s onboarding, not the app. Copy the plan out
+        if you want to keep it. In idiosync, this is where it gets saved to
+        your shop.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 idiosync</span>
+    <span><a href="strategy.html">Strategy</a> &nbsp;&middot;&nbsp; <a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+/* The step 1 walkthrough.
+
+   Plain state in one object, one render per stage, no framework and no
+   storage. The dev rebuilding this in the app should read TYPES, the
+   MAX_EMAILS cap and the two questions on each card as the spec; the
+   stage machinery is just what makes it clickable here.
+
+   Deliberately NOT linear: every stage can hand back to the step cards
+   and the step cards can re-open the flow where it was left. That is the
+   point Shep made -- people onboard in the order their own head works in,
+   so nothing here is a gate. */
+(function () {
+  /* The four automations, and the cap. A fifth type or a sixth email is
+     a product decision, not a tweak to this array. */
+  var MAX_EMAILS = 5;
+  var TYPES = {
+    welcome:      'Welcome',
+    abcart:       'Abandoned cart',
+    postpurchase: 'Post-purchase',
+    custom:       'Custom'
+  };
+  /* The two questions, asked of every email in every flow. Same wording
+     throughout on purpose: the merchant learns the shape of the question
+     once and then just answers it. */
+  var Q_SAY = 'What do you want to say here?';
+  var Q_DO  = 'What do you hope they do about it?';
+
+  var state = {
+    picked: [],        /* type keys, in the order they were clicked */
+    counts: {},        /* type key -> 1..MAX_EMAILS */
+    customName: '',
+    answers: {},       /* "type:index" -> { say: '', act: '' } */
+    started: false,
+    lastStage: 'gate'
+  };
+
+  var steps   = document.getElementById('steps');
+  var flow    = document.getElementById('flow');
+  var stages  = {};
+  ['gate', 'types', 'counts', 'emails', 'review'].forEach(function (key) {
+    stages[key] = document.getElementById('stage-' + key);
+  });
+
+  var choices    = document.getElementById('type-choices');
+  var typesNext  = document.getElementById('types-next');
+  var customWrap = document.getElementById('custom-name-field');
+  var customName = document.getElementById('custom-name');
+  var countRows  = document.getElementById('count-rows');
+  var emailCards = document.getElementById('email-cards');
+  var reviewBody = document.getElementById('review-body');
+  var stateLine  = document.getElementById('strategy-state');
+  var startBtn   = document.getElementById('start-strategy');
+  var copyState  = document.getElementById('copy-state');
+
+  function label(key) {
+    if (key === 'custom') {
+      return state.customName ? 'Custom — ' + state.customName : 'Custom';
+    }
+    return TYPES[key];
+  }
+
+  function answer(key, i) {
+    var id = key + ':' + i;
+    if (!state.answers[id]) state.answers[id] = { say: '', act: '' };
+    return state.answers[id];
+  }
+
+  function totalEmails() {
+    return state.picked.reduce(function (sum, key) {
+      return sum + (state.counts[key] || 1);
+    }, 0);
+  }
+
+  /* ---- stage switching ------------------------------------------- */
+
+  function show(name) {
+    if (name === 'steps') {
+      flow.hidden = true;
+      Object.keys(stages).forEach(function (k) { stages[k].hidden = true; });
+      renderStepCard();
+      steps.scrollIntoView({ block: 'start' });
+      return;
+    }
+    state.started = true;
+    state.lastStage = name;
+    if (name === 'counts') renderCounts();
+    if (name === 'emails') renderEmails();
+    if (name === 'review') renderReview();
+    flow.hidden = false;
+    Object.keys(stages).forEach(function (k) { stages[k].hidden = (k !== name); });
+    copyState.textContent = '';
+    /* Focus the heading of the stage that just appeared, so a keyboard or
+       screen-reader user lands in the new question rather than back at
+       the top of the page. */
+    var h = stages[name].querySelector('h2');
+    if (h) {
+      h.setAttribute('tabindex', '-1');
+      h.focus({ preventScroll: true });
+    }
+    flow.scrollIntoView({ block: 'start' });
+  }
+
+  /* The step card says where you got to, in words. */
+  function renderStepCard() {
+    if (!state.started) {
+      stateLine.textContent = 'Not started.';
+      startBtn.textContent = 'Start step 1';
+      return;
+    }
+    if (!state.picked.length) {
+      stateLine.textContent = 'Started, nothing picked yet.';
+      startBtn.textContent = 'Pick up where you left off';
+      return;
+    }
+    var n = totalEmails();
+    stateLine.textContent = state.picked.length +
+      (state.picked.length === 1 ? ' automation, ' : ' automations, ') +
+      n + (n === 1 ? ' email' : ' emails') + ': ' +
+      state.picked.map(label).join(', ') + '.';
+    startBtn.textContent = 'Pick up where you left off';
+  }
+
+  /* ---- stage: types ----------------------------------------------- */
+
+  choices.addEventListener('click', function (e) {
+    var button = e.target.closest('.choice');
+    if (!button) return;
+    var key = button.getAttribute('data-type');
+    var at  = state.picked.indexOf(key);
+    if (at === -1) {
+      state.picked.push(key);
+      if (!state.counts[key]) state.counts[key] = 1;
+    } else {
+      /* Unpicking keeps the count and the answers. Click it back on and
+         what you already wrote is still there -- the alternative is
+         punishing a mis-click by deleting someone's typing. */
+      state.picked.splice(at, 1);
+    }
+    button.setAttribute('aria-pressed', at === -1 ? 'true' : 'false');
+    customWrap.hidden = state.picked.indexOf('custom') === -1;
+    typesNext.disabled = state.picked.length === 0;
+  });
+
+  customName.addEventListener('input', function () {
+    state.customName = customName.value.trim();
+  });
+
+  /* ---- stage: counts ----------------------------------------------- */
+
+  function renderCounts() {
+    countRows.textContent = '';
+    state.picked.forEach(function (key) {
+      var row = document.createElement('div');
+      row.className = 'count-row';
+
+      var name = document.createElement('span');
+      name.className = 'label';
+      name.textContent = label(key);
+
+      var qty = document.createElement('div');
+      qty.className = 'qty';
+
+      var minus = document.createElement('button');
+      minus.type = 'button';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', 'One fewer ' + label(key) + ' email');
+
+      var n = document.createElement('span');
+      n.className = 'n';
+      n.setAttribute('role', 'status');
+      n.setAttribute('aria-live', 'polite');
+
+      var plus = document.createElement('button');
+      plus.type = 'button';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', 'One more ' + label(key) + ' email');
+
+      function paint() {
+        var v = state.counts[key] || 1;
+        n.textContent = v;
+        minus.disabled = v <= 1;
+        plus.disabled  = v >= MAX_EMAILS;
+      }
+      minus.addEventListener('click', function () {
+        state.counts[key] = Math.max(1, (state.counts[key] || 1) - 1);
+        paint();
+      });
+      plus.addEventListener('click', function () {
+        state.counts[key] = Math.min(MAX_EMAILS, (state.counts[key] || 1) + 1);
+        paint();
+      });
+      paint();
+
+      qty.appendChild(minus);
+      qty.appendChild(n);
+      qty.appendChild(plus);
+      row.appendChild(name);
+      row.appendChild(qty);
+      countRows.appendChild(row);
+    });
+  }
+
+  /* ---- stage: a card per email -------------------------------------- */
+
+  function renderEmails() {
+    emailCards.textContent = '';
+    state.picked.forEach(function (key) {
+      var count = state.counts[key] || 1;
+      var group = document.createElement('div');
+
+      var h3 = document.createElement('h3');
+      h3.textContent = label(key);
+      group.appendChild(h3);
+
+      for (var i = 1; i <= count; i++) {
+        group.appendChild(emailCard(key, i, count));
+      }
+      emailCards.appendChild(group);
+    });
+  }
+
+  function emailCard(key, i, count) {
+    var card = document.createElement('div');
+    card.className = 'email-card';
+
+    var h4 = document.createElement('h4');
+    /* The group heading above already names the automation, so a
+       one-email flow just says "The email" -- "Custom \u2014 60 days after a
+       purchase email" is the sentence you get if you concatenate. */
+    h4.textContent = count === 1
+      ? 'The email'
+      : 'Email ' + i + ' of ' + count;
+    card.appendChild(h4);
+
+    card.appendChild(field(key, i, 'say', Q_SAY));
+    card.appendChild(field(key, i, 'act', Q_DO));
+    return card;
+  }
+
+  function field(key, i, which, question) {
+    var wrap = document.createElement('div');
+    wrap.className = 'field';
+
+    var id = 'q-' + key + '-' + i + '-' + which;
+    var lab = document.createElement('label');
+    lab.setAttribute('for', id);
+    lab.textContent = question;
+
+    var box = document.createElement('textarea');
+    box.id = id;
+    box.value = answer(key, i)[which];
+    box.addEventListener('input', function () {
+      answer(key, i)[which] = box.value;
+    });
+
+    wrap.appendChild(lab);
+    wrap.appendChild(box);
+    return wrap;
+  }
+
+  /* ---- stage: review ------------------------------------------------ */
+
+  function renderReview() {
+    reviewBody.textContent = '';
+    state.picked.forEach(function (key) {
+      var count = state.counts[key] || 1;
+      var block = document.createElement('div');
+      block.className = 'review-flow';
+
+      var h3 = document.createElement('h3');
+      h3.textContent = label(key) + ' — ' + count +
+        (count === 1 ? ' email' : ' emails');
+      block.appendChild(h3);
+
+      for (var i = 1; i <= count; i++) {
+        var a = answer(key, i);
+        var p = document.createElement('p');
+        p.className = 'review-email';
+
+        var n = document.createElement('span');
+        n.className = 'n';
+        n.textContent = count === 1 ? 'The email: ' : 'Email ' + i + ': ';
+        p.appendChild(n);
+
+        var say = document.createElement('span');
+        say.className = 'line';
+        /* An unanswered card says so rather than showing a blank line --
+           the review is also the list of what is left to do. */
+        say.textContent = a.say || '(nothing said yet)';
+        p.appendChild(say);
+
+        var act = document.createElement('span');
+        act.className = 'line';
+        act.textContent = a.act
+          ? '→ ' + a.act
+          : '→ (no action yet)';
+        p.appendChild(act);
+
+        block.appendChild(p);
+      }
+      reviewBody.appendChild(block);
+    });
+  }
+
+  /* Plain text, because the point of copying it is to paste it into
+     whatever the merchant actually plans with -- a doc, a brief, an AI. */
+  function planText() {
+    var out = ['Email automation strategy', ''];
+    state.picked.forEach(function (key) {
+      var count = state.counts[key] || 1;
+      out.push(label(key) + ' — ' + count + (count === 1 ? ' email' : ' emails'));
+      for (var i = 1; i <= count; i++) {
+        var a = answer(key, i);
+        out.push('  ' + (count === 1 ? 'Email' : 'Email ' + i) + ':');
+        out.push('    ' + Q_SAY + ' ' + (a.say || '-'));
+        out.push('    ' + Q_DO  + ' ' + (a.act || '-'));
+      }
+      out.push('');
+    });
+    return out.join('\n');
+  }
+
+  /* Two routes, same as the inspo page's copy button: the async
+     clipboard API refuses on an insecure context, a stale gesture and an
+     unfocused document, all as NotAllowedError, and the old execCommand
+     path survives some of those. */
+  document.getElementById('copy-plan').addEventListener('click', function () {
+    var text = planText();
+    function ok()   { copyState.textContent = 'Copied. Paste it wherever you keep plans.'; }
+    function fail() { copyState.textContent = 'Couldn’t copy — select the plan above and copy it by hand.'; }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () { legacy(text, ok, fail); });
+    } else {
+      legacy(text, ok, fail);
+    }
+  });
+
+  function legacy(text, ok, fail) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done ? ok() : fail();
+    } catch (e) {
+      fail();
+    }
+  }
+
+  /* ---- wiring -------------------------------------------------------- */
+
+  startBtn.addEventListener('click', function () {
+    show(state.started ? state.lastStage : 'gate');
+  });
+
+  /* Every forward, back and way-out button on the page says where it
+     goes in data-go, so there is one listener and no routing table. */
+  document.addEventListener('click', function (e) {
+    var button = e.target.closest('[data-go]');
+    if (!button || button.disabled) return;
+    show(button.getAttribute('data-go'));
+  });
+})();
+</script>
+
+</body>
+</html>

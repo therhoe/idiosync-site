@@ -249,6 +249,8 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
   would break the link the day anyone shares it.
 - `pricing.html` — "One-size-fits-noone" (2026-10-23). The credit
   calculator, rebuilt from the one in the Shopify app. See below.
+- `strategy.html` — "Know what you're sending before you send it"
+  (2026-12-16). A public sample of the app's onboarding. See below.
 - `privacy.html` — the privacy policy (2026-12-11). See Status. Set in
   `--font-ui` like the calculator: dense reference text that needs bold
   labels, which Bryndan's one weight cannot give it.
@@ -319,7 +321,7 @@ one of them cost something to find.
 
 **`--header-h` is still 73px** — 14 + a 44px row + 14 + the 1px rule —
 and `.site-header .bar` still carries `min-height: var(--header-h)` on
-all three pages: **the bar IS the token, by definition, at every width.**
+all five pages: **the bar IS the token, by definition, at every width.**
 That floor existed to stop the header collapsing to the wordmark (~61px)
 when the install pill came off and dragging the pinned beta box up with
 it. Nothing hangs off the rule any more, so it is now just an even
@@ -408,13 +410,14 @@ are templates for other people's brands, not for idiosync. The site chrome
 around them is Bryndan as usual.
 
 **Chrome styles are duplicated across `index.html`, `templates.html`,
-`pricing.html` and `privacy.html`** — tokens, header, footer, the narrow-header fixes. A
+`pricing.html`, `privacy.html` and `strategy.html`** — tokens, header,
+footer, the narrow-header fixes. A
 Jekyll layout is the right fix and the Jekyll section already says so, but
 the local preview server doesn't run Jekyll, so a layout can't be
 eyeballed before it ships. Do that refactor when there's a way to verify
 it; until then, **a change to the header or the tokens has to be made in
-all three files.** See "The header, now that there are four things in it"
-below.
+all five files.** See "The header, now that there are three things in
+it" below.
 
 **The homepage header carries nav links** (2026-10-14, Shep's call), plain
 underlined text rather than pills. They were added beside the install pill
@@ -512,29 +515,106 @@ something nothing could deliver. The total is now the last thing in the
 panel, which is honest: buying happens in Shopify, when there is a Shopify
 listing to buy it from.
 
-## The header, now that there are two things in it
+## The header, now that there are three things in it
 
-Mark and "Pricing". The install pill was the fourth thing and came off on
-2026-10-24; "A little inspo" was the third and came off on 2026-12-11 when
-that page was unlisted. The install button lives in the hero now, not
-here — don't put a pill back in this row to match it.
+Mark, "Strategy" and "Pricing". The install pill was a fourth thing and
+came off on 2026-10-24; "A little inspo" came off on 2026-12-11 when that
+page was unlisted; "Strategy" went in on 2026-12-16. The install button
+lives in the hero now, not here — don't put a pill back in this row to
+match it.
 
-Bryndan is wide and this used to be the row where that cost something. The
-links still drop out below 340px, but with one link left that rule is
-purely a safety net for the narrowest screens and for a reader running a
-larger base font — measured with the real face, mark + wordmark +
-"Pricing" fit at 320px with room to spare. The footer carries the link
-either way.
+Bryndan is wide and this is the row where that costs something. The links
+drop out below 340px. **Measured with the real face, not eyeballed**: the
+brand is 100px and the two links 117px at the narrow sizes, so at 345px —
+the first width above the cut — the row has 82px of slack, and at 320px
+the links are already hidden and the brand has 174px to itself. No
+horizontal overflow at 320/345/360/405/430px. The footer carries both
+links at every width.
 
-**Anything that joins this row needs re-measuring at 320px, not
-eyeballing it.** The row looks roomy now; it was not roomy with four
-things in it, and that is one change away.
+**Anything that joins this row needs re-measuring, not eyeballing.** 82px
+is the budget, and a third link would eat most of it.
 
-That breakpoint and the whole chrome block are duplicated in **three**
-files: `index.html`, `templates.html`, `pricing.html`. A Jekyll layout is
-still the right fix and still can't be eyeballed on the static preview
-server. Until then, a change to the header or the tokens is a change to
-three files.
+That breakpoint and the whole chrome block are duplicated in **five**
+files: `index.html`, `templates.html`, `pricing.html`, `privacy.html`,
+`strategy.html`. A Jekyll layout is still the right fix and still can't be
+eyeballed on the static preview server. Until then, a change to the header
+or the tokens is a change to five files.
+
+## Strategy
+
+`strategy.html`, added 2026-12-16 at Shep's request. It is a **public
+sample of the app's onboarding**, built so the dev has a working
+reference to implement against and so a merchant can see what they'd be
+doing before they install.
+
+**The goal, in Shep's words**: a non-email-marketer builds an email
+strategy in a few minutes (step 1), then fleshes out their design guide
+(step 2), so that in the app they can just click "follow my design" when
+building a template.
+
+**The two steps are deliberately not a sequence.** Either can be opened
+first, both can be skipped, and you can leave in the middle and come
+back. Shep's reasoning: people onboard in the order their own head works
+in. Nothing in the page gates anything, and every stage carries a way
+forward, a way back and a "Save for later" that returns to the step
+cards. The step 1 card then says where you got to in words ("2
+automations, 3 emails: Welcome, Post-purchase.") and the button changes
+to "Pick up where you left off".
+
+**Step 2 is specified and not built.** Its card says so and its button is
+disabled — a card that opened an empty wizard would be worse than one
+that admits the state of things. That's the next piece of work on this
+page.
+
+**Step 1's flow**, which is the spec for the dev:
+
+1. The ask — "Ready to build an email automation strategy?", about ten
+   minutes. OK, or skip back to the step cards.
+2. Which automations: **Welcome, Abandoned cart, Post-purchase, Custom**.
+   Multi-select, Shep's "depressed when clicked" rendered as the pricing
+   page's `aria-pressed` ink ring. Custom is the one type a name can't
+   explain, so picking it reveals a "what sets it off?" field whose
+   answer is carried through every later label.
+3. How many emails in each flow: default 1, a −/+ quantity selector,
+   **capped at 5**. The cap is the product's argument in a number.
+4. A card per email, each asking exactly two questions, the same two
+   every time: *"What do you want to say here?"* and *"What do you hope
+   they do about it?"* The page says these are the point, not the copy.
+5. A review of the whole plan, with a **Copy the plan** button.
+
+**Why a questionnaire doesn't contradict the product.** Same argument as
+the inspo page: it documents a process the app deliberately makes you do
+yourself, rather than adding a feature that does it for you. That reading
+holds at **four automation types and two questions per email, flat**. Add
+scoring, benchmarks, "recommended for your industry", a fifth type or a
+sixth email and it becomes the thing the product refuses to be.
+
+**Nothing is saved — not even to `localStorage`.** There is no backend
+and the page is a sample; silently remembering someone's answers would be
+a promise the site can't keep. The review step says so in as many words
+and hands the plan back as text on the clipboard, which is the honest
+version of saving. Copying has two routes (async clipboard API, then an
+`execCommand` fallback) for the same reasons documented on the inspo
+page, and like that page it **can't be verified through the handoff in
+the preview** — the preview pane never has focus. Everything up to the
+clipboard call is verified; click it once in a real browser.
+
+**Fonts: the pricing page's split, exactly.** Bryndan for the headline,
+the intro paragraph and the chrome; `--font-ui` for everything inside a
+panel, headings included. Don't let that boundary drift — a Bryndan
+heading over system-sans form fields looks like two pages stitched
+together.
+
+**No filled buttons.** The site's one allowance is spent on the hero's
+install button, so every control here is a hairline border and "chosen"
+is a second ring in the ink. That includes the primary move at each
+stage; `.btn-go` is a slightly stronger ring, not a fill.
+
+Verified at 1024px and at 375px, and the header measured at
+320/345/360/405/430px: no console errors, no horizontal overflow, the
+quantity cap holds at 5 and the floor at 1, and unpicking an automation
+keeps its count and its answers (click it back on and your typing is
+still there — the alternative punishes a mis-click by deleting work).
 
 ## Link previews (2026-10-24)
 
@@ -565,7 +645,7 @@ after `canonical`.
   changes.** Re-run the script and look at the PNG; it asserts that the
   wrapped headline does not run into the plane, so a longer one will trip
   the build rather than ship a collision. The three `og:image:alt` lines
-  quote the headline too — all three pages, change one, change all three.
+  quote the headline too — all five pages, change one, change all five.
 - PNG, composited onto opaque white, not the transparent `paper-plane.png`
   and not SVG: scrapers don't render SVG, and X in dark mode would draw the
   black strokes on near-black.
