@@ -251,6 +251,8 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
   calculator, rebuilt from the one in the Shopify app. See below.
 - `strategy.html` — "Know what you're sending before you send it"
   (2026-12-16). A public sample of the app's onboarding. See below.
+- `design-guide.html` — "Build your design guide" (2026-12-17). Step 2
+  of the onboarding, shaped like the app's blast editor. See below.
 - `privacy.html` — the privacy policy (2026-12-11). See Status. Set in
   `--font-ui` like the calculator: dense reference text that needs bold
   labels, which Bryndan's one weight cannot give it.
@@ -321,7 +323,7 @@ one of them cost something to find.
 
 **`--header-h` is still 73px** — 14 + a 44px row + 14 + the 1px rule —
 and `.site-header .bar` still carries `min-height: var(--header-h)` on
-all five pages: **the bar IS the token, by definition, at every width.**
+all six pages: **the bar IS the token, by definition, at every width.**
 That floor existed to stop the header collapsing to the wordmark (~61px)
 when the install pill came off and dragging the pinned beta box up with
 it. Nothing hangs off the rule any more, so it is now just an even
@@ -410,19 +412,20 @@ are templates for other people's brands, not for idiosync. The site chrome
 around them is Bryndan as usual.
 
 **Chrome styles are duplicated across `index.html`, `templates.html`,
-`pricing.html`, `privacy.html` and `strategy.html`** — tokens, header,
+`pricing.html`, `privacy.html`, `strategy.html` and `design-guide.html`**
+— tokens, header,
 footer, the narrow-header fixes. A
 Jekyll layout is the right fix and the Jekyll section already says so, but
 the local preview server doesn't run Jekyll, so a layout can't be
 eyeballed before it ships. Do that refactor when there's a way to verify
 it; until then, **a change to the header or the tokens has to be made in
-all five files.** See "The header, now that there are three things in
+all six files.** See "The header, now that there are three links in
 it" below.
 
 **The homepage header carries nav links** (2026-10-14, Shep's call), plain
 underlined text rather than pills. They were added beside the install pill
 and outlived it: since 2026-10-24 they are the only things in the header
-besides the wordmark. They drop out together below 340px, and the footer
+besides the wordmark. They drop out together below 400px, and the footer
 carries them on every page, which is what keeps the site reachable on a
 phone.
 
@@ -515,30 +518,43 @@ something nothing could deliver. The total is now the last thing in the
 panel, which is honest: buying happens in Shopify, when there is a Shopify
 listing to buy it from.
 
-## The header, now that there are three things in it
+## The header, now that there are three links in it
 
-Mark, "Strategy" and "Pricing". The install pill was a fourth thing and
-came off on 2026-10-24; "A little inspo" came off on 2026-12-11 when that
-page was unlisted; "Strategy" went in on 2026-12-16. The install button
-lives in the hero now, not here — don't put a pill back in this row to
-match it.
+Mark, "Strategy", "Design guide" and "Pricing". The install pill came off
+on 2026-10-24; "A little inspo" came off on 2026-12-11 when that page was
+unlisted; "Strategy" went in on 2026-12-16 and "Design guide" on
+2026-12-17. The install button lives in the hero now, not here — don't
+put a pill back in this row to match it.
 
-Bryndan is wide and this is the row where that costs something. The links
-drop out below 340px. **Measured with the real face, not eyeballed**: the
-brand is 100px and the two links 117px at the narrow sizes, so at 345px —
-the first width above the cut — the row has 82px of slack, and at 320px
-the links are already hidden and the brand has 174px to itself. No
-horizontal overflow at 320/345/360/405/430px. The footer carries both
-links at every width.
+Bryndan is wide and this is the row where that costs something.
+**Measured with the real face, not eyeballed** (2026-12-17): the three
+links are 182px (60 + 79 + 43) and need ~356px of viewport even with the
+compact brand — at 360px they had 4px to spare, so the old 340px cut no
+longer covered them. Two numbers now, in a header-only pair of blocks:
 
-**Anything that joins this row needs re-measuring, not eyeballing.** 82px
-is the budget, and a third link would eat most of it.
+- **links drop out below 400px** (`max-width: 399px`) — 28px of slack at
+  399 with a desktop scrollbar eating some of it, ~44px without;
+- **the compact brand holds to 460px** (`max-width: 460px`) — 89px of
+  slack at 460, 43px at 461 where the full-size brand comes back.
 
-That breakpoint and the whole chrome block are duplicated in **five**
+So every phone narrower than 400px (the 375px iPhones included) gets the
+wordmark alone; 400px and up get all three links. The footer carries
+every link at every width. No horizontal overflow on any of the six pages
+at 320/345/375/399/400/430/460/461/520/768px.
+
+The compact-brand lines used to live in a 420px block. They moved out so
+pricing's 420px block (the preset grid) could stay where it was; index's
+420px block is now just its old `--header-h` comment.
+
+**Anything that joins this row needs re-measuring, not eyeballing.** A
+fourth link means pushing the cut wider still, and past ~460px the
+header is a bare wordmark on most phones.
+
+That breakpoint and the whole chrome block are duplicated in **six**
 files: `index.html`, `templates.html`, `pricing.html`, `privacy.html`,
-`strategy.html`. A Jekyll layout is still the right fix and still can't be
-eyeballed on the static preview server. Until then, a change to the header
-or the tokens is a change to five files.
+`strategy.html`, `design-guide.html`. A Jekyll layout is still the right
+fix and still can't be eyeballed on the static preview server. Until
+then, a change to the header or the tokens is a change to six files.
 
 ## Strategy
 
@@ -561,10 +577,11 @@ cards. The step 1 card then says where you got to in words ("2
 automations, 3 emails: Welcome, Post-purchase.") and the button changes
 to "Pick up where you left off".
 
-**Step 2 is specified and not built.** Its card says so and its button is
-disabled — a card that opened an empty wizard would be worse than one
-that admits the state of things. That's the next piece of work on this
-page.
+**Step 2 is built, on its own page** (2026-12-17): the card's "Start
+step 2" is now a link to `design-guide.html` (an `<a>` wearing `.btn`,
+hence the `a.btn` rule). It is a page and not a stage here because it
+needs the app's sidebar-and-preview shape, which does not fit this
+column. See "Design guide".
 
 **Step 1's flow**, which is the spec for the dev:
 
@@ -616,6 +633,75 @@ quantity cap holds at 5 and the floor at 1, and unpicking an automation
 keeps its count and its answers (click it back on and your typing is
 still there — the alternative punishes a mis-click by deleting work).
 
+## Design guide
+
+`design-guide.html`, added 2026-12-17 at Shep's request. **Step 2 of the
+onboarding**, the one the strategy page's card pointed at. Nav link
+"Design guide"; h1 "Build your design guide" — Shep typed both as
+"Design Guide" and they are sentence-cased per the Style rule.
+
+**It looks like the app's blast editor on purpose**: a sidebar on the
+left, a pane on the right with Preview / HTML and Desktop / Mobile
+toggles, as in the app's "Create blast" screen. A merchant who installs
+should recognise the room. The difference is that the sidebar is a
+guide, not an editor — it asks for the house rules once, and a sample
+email on the right takes them on live.
+
+**Why this and not a template**, in Shep's framing: other email apps
+start you by picking a template; idiosync starts you by writing down your
+design, so "follow my design" has something to follow. That is also why
+it doesn't contradict the product — it is the thing that *replaces* a
+template library.
+
+**The list is Shep's and it holds at that list**: logo upload + left /
+centre / right; header, page, card and footer backgrounds; heading and
+body fonts; border thickness, colour and radius. Four sidebar stages
+(Logo, Colours, Type, Borders) plus a Review, all reachable from a step
+rail in any order — the strategy page's "nothing is a gate" rule. Add
+presets, themes, suggested palettes or "brands like yours" and it becomes
+the builder the product refuses to be.
+
+**What the dev should read as the spec**: `DEFAULTS` in the script is the
+shape of a saved design guide, `FONTS` is the email-safe font list, and
+`buildEmail()` is what "follow my design" does with a guide —
+table-based, inline styles, 600px, like the inspo emails.
+
+**The logo upload is real in the browser and goes nowhere.** FileReader
+turns the file into a data URL in the tab; nothing is sent anywhere. The
+preview iframe gets the real image; the **HTML tab shows a stand-in URL**
+(`https://cdn.shopify.com/your-shop/logo.png`) instead of tens of KB of
+base64, because in the app the logo will be a hosted file anyway.
+
+**Text ink is picked for the merchant**, not asked for: `inkOn()` puts
+#303030 on light backgrounds and white on dark, so a navy header doesn't
+get dark text. The sample button is the card's ink, inverted. There is no
+"text colour" or "accent colour" control because Shep's list didn't have
+one — if the app grows a brand accent, this is where it goes.
+
+**Nothing is saved**, same as strategy: no backend, no localStorage. The
+Review stage has "Copy the guide" (text) and the HTML tab has "Copy HTML";
+both use the two-route clipboard code, and like the other pages that
+**can't be verified through the handoff in the preview** — click each
+once in a real browser.
+
+**Fonts: the pricing split.** Bryndan for the h1, the intro and the
+chrome; `--font-ui` inside both panels. The sample email is in its own
+email-safe stacks, inside an `iframe` with `srcdoc`, so its styles and
+the page's never meet — which is also how an inbox sees it.
+
+**No filled buttons** — chosen states are the aria-pressed ink ring.
+
+**Layout**: the sidebar is 320px and sticky; the pane gets the rest of
+the 1040 wrap (~650px), just enough for a 600px email at real width.
+Below 900px they stack, guide first. Mobile toggle narrows the iframe to
+375px.
+
+Verified 2026-12-17: logo upload (a real PNG through the file input),
+all three alignments, every colour via the hex box (with and without
+`#`), both font selects, both sliders, the HTML toggle (stand-in URL
+present, no base64), the mobile toggle (375px), the review rows and
+Start over. No console errors; no overflow at 375px.
+
 ## Link previews (2026-10-24)
 
 All three pages had a `<title>` and a meta description and nothing else, so
@@ -645,7 +731,7 @@ after `canonical`.
   changes.** Re-run the script and look at the PNG; it asserts that the
   wrapped headline does not run into the plane, so a longer one will trip
   the build rather than ship a collision. The three `og:image:alt` lines
-  quote the headline too — all five pages, change one, change all five.
+  quote the headline too — all six pages, change one, change all six.
 - PNG, composited onto opaque white, not the transparent `paper-plane.png`
   and not SVG: scrapers don't render SVG, and X in dark mode would draw the
   black strokes on near-black.

@@ -358,7 +358,21 @@
 
        Measured, not guessed, at 320/360/405/430px. Re-measure if anything
        joins this row; 32px of slack is not much to spend. */
-    @media (max-width: 340px) {
+    /* 2026-12-17: "Design guide" made the header three links, and this
+       supersedes any measurement above. Measured with the real face, the
+       links (182px) and their gaps need ~356px of viewport even with the
+       compact brand -- at 360px there were 4px to spare. So the links now
+       drop out below 400px (44px of slack at 400) and the compact brand
+       holds up to 460px (58px of slack at 461, where it lets go). The
+       footer carries every link at every width. Same two numbers on all
+       SIX pages -- change one, change all six. */
+    @media (max-width: 460px) {
+      .site-header .bar { gap: 10px; }
+      .brand { gap: 7px; font-size: 1.05rem; }
+      .brand img { height: 20px; }
+      .site-nav { gap: 14px; }
+    }
+    @media (max-width: 399px) {
       .site-nav a.nav-link { display: none; }
     }
 
@@ -409,10 +423,6 @@
     .closing a:hover { text-decoration-thickness: 2px; }
 
     @media (max-width: 420px) {
-      .site-header .bar { gap: 10px; }
-      .brand { gap: 7px; font-size: 1.05rem; }
-      .brand img { height: 20px; }
-      .site-nav { gap: 14px; }
       /* No --header-h override here any more. It used to drop to 67px
          because the pill shrank to 38px at this width; with the pill gone
          the tallest thing in the row is the wordmark, which is shorter
@@ -432,6 +442,7 @@
       </a>
       <nav class="site-nav">
         <a class="nav-link" href="strategy.html">Strategy</a>
+        <a class="nav-link" href="design-guide.html">Design guide</a>
         <a class="nav-link" href="pricing.html">Pricing</a>
       </nav>
     </div>
@@ -516,7 +527,7 @@
 <footer>
   <div class="wrap">
     <span>&copy; 2026 idiosync</span>
-    <span><a href="strategy.html">Strategy</a> &nbsp;&middot;&nbsp; <a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span>
+    <span><a href="strategy.html">Strategy</a> &nbsp;&middot;&nbsp; <a href="design-guide.html">Design guide</a> &nbsp;&middot;&nbsp; <a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 

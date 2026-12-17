@@ -1,0 +1,1160 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Design guide — idiosync</title>
+  <meta name="description" content="Set your logo, colours, type and borders once, watch a sample email take them on, and see the HTML it becomes. Step 2 of idiosync's onboarding, out in the open.">
+  <link rel="canonical" href="https://idiosync.site/design-guide.html">
+  <!-- Link preview. The title and description below MIRROR the <title>
+       and meta description above -- change one, change the other. Same
+       shared card as every other page; URLs must be ABSOLUTE. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="idiosync">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Design guide — idiosync">
+  <meta property="og:description" content="Set your logo, colours, type and borders once, watch a sample email take them on, and see the HTML it becomes. Step 2 of idiosync's onboarding, out in the open.">
+  <meta property="og:url" content="https://idiosync.site/design-guide.html">
+  <meta property="og:image" content="https://idiosync.site/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A hand-drawn paper plane beside the words “idiosync is a lean email marketing machine”.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Design guide — idiosync">
+  <meta name="twitter:description" content="Set your logo, colours, type and borders once, watch a sample email take them on, and see the HTML it becomes. Step 2 of idiosync's onboarding, out in the open.">
+  <meta name="twitter:image" content="https://idiosync.site/assets/social-card.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preload" href="assets/fonts/bryndan-write.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* ====================================================================
+       Design guide. Step 2 of the app's onboarding, out in the open --
+       the strategy page's step 2 card opens this. Shaped like the app's
+       blast editor (a sidebar on the left, a Preview / HTML pane on the
+       right) so a merchant who installs recognises the room, but the
+       sidebar is a guide, not an editor: it asks for the house rules
+       once, and the sample email on the right takes them on as you go.
+
+       WHY THIS INSTEAD OF A TEMPLATE: other email apps start you by
+       picking a template. idiosync starts you by writing down your
+       design, so "follow my design" has something to follow. This page
+       is that writing-down, nothing more.
+
+       IT HOLDS AT THE LIST SHEP GAVE (2026-12-17): logo + its alignment,
+       header / page / card / footer backgrounds, heading and body fonts,
+       border thickness / colour / radius. Add themes, presets, "brands
+       like yours", a colour picker that suggests palettes, and it turns
+       into the builder the product refuses to be.
+
+       THE FONTS SPLIT IS THE PRICING PAGE'S, EXACTLY: Bryndan for the
+       headline, the paragraph and the chrome; --font-ui for everything
+       inside a panel. The sample email is in its own email-safe stacks,
+       inside an iframe, so neither leaks into the other.
+
+       NO FILLED BUTTONS. The one allowance is the hero's install button.
+       "Chosen" is the aria-pressed ink ring, as on pricing and strategy.
+
+       NOTHING IS SAVED -- not to a server, not to localStorage. The logo
+       is read in the browser with FileReader and lives in this tab until
+       it reloads. The guide goes home on the clipboard.
+
+       Chrome is duplicated across SIX files now (index, templates,
+       pricing, privacy, strategy, design-guide). See CLAUDE.md.
+       ==================================================================== */
+
+    @font-face {
+      font-family: "Bryndan Write";
+      src: url("assets/fonts/bryndan-write.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-sub: #fafafa;
+      --border: #e3e3e3;
+      --border-strong: #d6d6d6;
+      --text: #303030;          /* one ink, site-wide. No muted grey. */
+      --ink: #303030;
+      --ink-text: #ffffff;
+      --radius: 12px;
+      --maxw: 1040px;
+      --gutter: 24px;
+      --control-height: 44px;
+      --header-h: 73px;
+      --font: "Bryndan Write", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-synthesis: none;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    p { margin: 0 0 16px; }
+    a { color: inherit; }
+    .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--gutter); }
+
+    /* --- header: same as the other pages ------------------------------ */
+    .site-header { background: var(--bg); }
+    .site-header .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 14px;
+      min-height: var(--header-h);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .brand img { display: block; height: 24px; width: auto; }
+    .site-nav { display: inline-flex; align-items: center; gap: 22px; }
+    .site-nav a.nav-link {
+      font-size: 0.95rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      white-space: nowrap;
+    }
+    .site-nav a.nav-link:hover { text-decoration-thickness: 2px; }
+
+    /* --- intro: Bryndan ------------------------------------------------ */
+    .intro { padding-block: 64px 0; }
+    .intro h1 {
+      max-width: 22ch;
+      margin: 0 0 20px;
+      font-weight: 400;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .intro p {
+      max-width: 62ch;
+      margin: 0;
+      font-size: 1.0625rem;
+      line-height: 1.72;
+    }
+
+    /* --- the editor: sidebar + pane, like the app's -------------------
+       320px of sidebar leaves the pane ~650px inside a 1040 wrap, which
+       is just enough to show a 600px email at its real width.
+       ------------------------------------------------------------------ */
+    .editor {
+      display: grid;
+      grid-template-columns: 320px minmax(0, 1fr);
+      gap: 20px;
+      padding-block: 40px 0;
+      align-items: start;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-family: var(--font-ui);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0;
+      font-size: 0.95rem;
+    }
+    .panel h2 { margin: 0 0 6px; font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+    .panel h3 { margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; }
+    .panel p { margin: 0 0 14px; }
+
+    /* The sidebar. Sticky on a wide screen, so the controls stay beside
+       the email while the email is taller than the window. */
+    .guide { padding: 22px; position: sticky; top: 16px; }
+
+    /* The step rail. Every step opens from here, in any order -- the
+       same "nothing is a gate" rule the strategy page keeps. */
+    .rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+    .rail button {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.825rem;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .rail button:hover { border-color: var(--border-strong); }
+    .rail button[aria-current="step"] {
+      border-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
+    }
+
+    .stage-intro { margin-bottom: 18px; }
+
+    .group { padding: 14px 0; border-top: 1px solid var(--border); }
+    .group:first-of-type { border-top: 0; padding-top: 0; }
+
+    /* --- controls ----------------------------------------------------- */
+    .btn {
+      min-height: 36px;
+      padding: 7px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.925rem;
+      cursor: pointer;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn[disabled] { cursor: default; opacity: 0.4; border-color: var(--border-strong); }
+    .btn-go { box-shadow: inset 0 0 0 1px var(--border-strong); }
+    .btn-go:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+    .btn-quiet {
+      border-color: transparent;
+      padding-inline: 4px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    .btn-quiet:hover { border-color: transparent; text-decoration-thickness: 2px; }
+
+    .btn:focus-visible,
+    .seg button:focus-visible,
+    .rail button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    .upload input:focus-visible + .btn { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 12px;
+      margin-top: 20px;
+    }
+    .btn-row .spacer { flex: 1 1 auto; }
+
+    /* A segmented control -- logo alignment, and the pane's two
+       toggles. Same ink ring for "chosen" as everywhere else. */
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg button {
+      min-height: 34px;
+      padding: 6px 14px;
+      border: 0;
+      border-left: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .seg button:first-child { border-left: 0; }
+    .seg button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); }
+    .seg.full { display: flex; }
+    .seg.full button { flex: 1 1 0; }
+
+    /* Logo upload. The file input is visually hidden behind a label
+       styled as a button, so it reads like every other control. */
+    .upload { position: relative; display: inline-block; }
+    .upload input {
+      position: absolute;
+      width: 1px; height: 1px;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .upload .btn { display: inline-flex; align-items: center; }
+    .logo-file {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-sub);
+    }
+    .logo-file img {
+      display: block;
+      max-width: 72px;
+      max-height: 40px;
+      width: auto;
+      height: auto;
+    }
+    .logo-file .name {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 0.875rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* A colour row: label, then swatch + hex. The two inputs stay in
+       step -- pick in the swatch or type a hex, whichever you have. */
+    .color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    .color-row label { font-size: 0.925rem; }
+    .color-pair { display: inline-flex; align-items: center; gap: 6px; }
+    .color-pair input[type="color"] {
+      width: 34px;
+      height: 34px;
+      padding: 2px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      cursor: pointer;
+    }
+    .color-pair input[type="text"] {
+      width: 88px;
+      height: 34px;
+      padding: 0 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      text-transform: lowercase;
+    }
+    .color-pair input[aria-invalid="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; margin-bottom: 6px; font-size: 0.925rem; }
+    .field select {
+      width: 100%;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .range-row { display: flex; align-items: center; gap: 12px; }
+    .range-row input[type="range"] { flex: 1 1 auto; accent-color: var(--ink); }
+    .range-row output { min-width: 44px; text-align: right; font-size: 0.9rem; }
+
+    /* The review: what you chose, as plain rows. */
+    .review { margin: 0; }
+    .review div {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    .review div:last-child { border-bottom: 0; }
+    .review dt { margin: 0; }
+    .review dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+    .copy-state { margin: 10px 0 0; font-size: 0.875rem; min-height: 1.4em; }
+    .note { margin: 14px 0 0; font-size: 0.85rem; line-height: 1.5; }
+
+    /* --- the pane: Preview / HTML, Desktop / Mobile --------------------- */
+    .pane { overflow: hidden; }
+    .pane-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .canvas {
+      padding: 20px 16px;
+      background: var(--surface-sub);
+      min-height: 560px;
+    }
+    .canvas iframe {
+      display: block;
+      width: 100%;
+      max-width: 600px;
+      height: 620px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      transition: max-width .2s ease;
+    }
+    .canvas.mobile iframe { max-width: 375px; }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.875rem;
+    }
+    .code {
+      margin: 0;
+      max-height: 620px;
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre;
+      tab-size: 2;
+    }
+
+    footer {
+      margin: 96px 0 0;
+      padding: 28px 0 48px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+    footer a { text-decoration: underline; text-underline-offset: 3px; }
+
+    [hidden] { display: none !important; }
+
+    /* Below 900px the sidebar and the email stop fitting side by side;
+       stack them, guide first, and let the sidebar stop being sticky. */
+    @media (max-width: 900px) {
+      .editor { grid-template-columns: 1fr; gap: 16px; }
+      .guide { position: static; }
+    }
+    @media (max-width: 600px) {
+      :root { --gutter: 18px; }
+      .intro { padding-top: 48px; }
+      .guide { padding: 18px; }
+      .canvas { padding: 12px 8px; min-height: 0; }
+      .canvas iframe { height: 560px; }
+    }
+    /* Header links drop out on narrow screens; the footer carries them.
+       Same breakpoint on all SIX pages -- change one, change all six.
+       See CLAUDE.md for the measurement. */
+    /* 2026-12-17: "Design guide" made the header three links, and this
+       supersedes any measurement above. Measured with the real face, the
+       links (182px) and their gaps need ~356px of viewport even with the
+       compact brand -- at 360px there were 4px to spare. So the links now
+       drop out below 400px (44px of slack at 400) and the compact brand
+       holds up to 460px (58px of slack at 461, where it lets go). The
+       footer carries every link at every width. Same two numbers on all
+       SIX pages -- change one, change all six. */
+    @media (max-width: 460px) {
+      .site-header .bar { gap: 10px; }
+      .brand { gap: 7px; font-size: 1.05rem; }
+      .brand img { height: 20px; }
+      .site-nav { gap: 14px; }
+    }
+    @media (max-width: 399px) {
+      .site-nav a.nav-link { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./" aria-label="idiosync home">
+        <img src="logo.png" alt="" width="486" height="240">
+        <span>idiosync</span>
+      </a>
+      <nav class="site-nav">
+        <a class="nav-link" href="strategy.html">Strategy</a>
+        <a class="nav-link" href="design-guide.html">Design guide</a>
+        <a class="nav-link" href="pricing.html">Pricing</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="intro wrap">
+    <h1>Build your design guide</h1>
+    <p>Other email apps start you off picking a template. idiosync asks
+      for your design instead &mdash; your logo, your colours, your type,
+      your edges &mdash; once, so every email you build after can just
+      follow it. This is that step, the way it looks in the app. Change
+      anything and the sample email on the right changes with it; flip to
+      HTML to see what it turns into.</p>
+  </section>
+
+  <section class="editor wrap" aria-label="Design guide">
+
+    <!-- ================================================================
+         The sidebar: the guide. One stage at a time; the rail opens any
+         of them, so the order is a suggestion.
+         ================================================================ -->
+    <div class="panel guide">
+      <ol class="rail" id="rail">
+        <li><button type="button" data-stage="logo" aria-current="step">1 Logo</button></li>
+        <li><button type="button" data-stage="colours">2 Colours</button></li>
+        <li><button type="button" data-stage="type">3 Type</button></li>
+        <li><button type="button" data-stage="edges">4 Borders</button></li>
+        <li><button type="button" data-stage="review">Review</button></li>
+      </ol>
+
+      <!-- Stage: logo ---------------------------------------------------- -->
+      <div class="stage" id="stage-logo">
+        <div class="stage-intro">
+          <h2>Your logo</h2>
+          <p>The one image every email carries. A PNG with a transparent
+            background works on any header colour.</p>
+        </div>
+
+        <div class="group">
+          <h3>Upload</h3>
+          <!-- Not a real upload: FileReader turns the file into a data URL
+               in this tab and nothing leaves the browser. In the app this
+               goes to the shop's file storage and the email gets its URL. -->
+          <label class="upload">
+            <input type="file" id="logo-input" accept="image/png,image/jpeg,image/gif,image/svg+xml,image/webp">
+            <span class="btn">Choose a file</span>
+          </label>
+          <div class="logo-file" id="logo-file" hidden>
+            <img id="logo-thumb" alt="">
+            <span class="name" id="logo-name"></span>
+            <button class="btn btn-quiet" type="button" id="logo-remove">Remove</button>
+          </div>
+        </div>
+
+        <div class="group">
+          <h3 id="align-label">Where does it sit?</h3>
+          <div class="seg full" role="group" aria-labelledby="align-label" id="align">
+            <button type="button" data-align="left" aria-pressed="false">Left</button>
+            <button type="button" data-align="center" aria-pressed="true">Centre</button>
+            <button type="button" data-align="right" aria-pressed="false">Right</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <span class="spacer"></span>
+          <button class="btn btn-go" type="button" data-stage="colours">Next: colours</button>
+        </div>
+      </div>
+
+      <!-- Stage: colours -------------------------------------------------- -->
+      <div class="stage" id="stage-colours" hidden>
+        <div class="stage-intro">
+          <h2>Your colours</h2>
+          <p>Four backgrounds, from the top of the email down. Leave any of
+            them white if white is your colour.</p>
+        </div>
+        <!-- The four regions of every email the app builds. The keys are
+             what the script reads; the order is the order you see them in
+             the email, top to bottom. -->
+        <div class="group" id="colour-rows">
+          <div class="color-row">
+            <label for="c-headerBg">Header background</label>
+            <span class="color-pair">
+              <input type="color" id="c-headerBg" data-key="headerBg" aria-label="Header background colour">
+              <input type="text" data-key="headerBg" aria-label="Header background hex" maxlength="7" spellcheck="false" autocomplete="off">
+            </span>
+          </div>
+          <div class="color-row">
+            <label for="c-pageBg">Page background</label>
+            <span class="color-pair">
+              <input type="color" id="c-pageBg" data-key="pageBg" aria-label="Page background colour">
+              <input type="text" data-key="pageBg" aria-label="Page background hex" maxlength="7" spellcheck="false" autocomplete="off">
+            </span>
+          </div>
+          <div class="color-row">
+            <label for="c-cardBg">Card background</label>
+            <span class="color-pair">
+              <input type="color" id="c-cardBg" data-key="cardBg" aria-label="Card background colour">
+              <input type="text" data-key="cardBg" aria-label="Card background hex" maxlength="7" spellcheck="false" autocomplete="off">
+            </span>
+          </div>
+          <div class="color-row">
+            <label for="c-footerBg">Footer background</label>
+            <span class="color-pair">
+              <input type="color" id="c-footerBg" data-key="footerBg" aria-label="Footer background colour">
+              <input type="text" data-key="footerBg" aria-label="Footer background hex" maxlength="7" spellcheck="false" autocomplete="off">
+            </span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-quiet" type="button" data-stage="logo">Back</button>
+          <span class="spacer"></span>
+          <button class="btn btn-go" type="button" data-stage="type">Next: type</button>
+        </div>
+      </div>
+
+      <!-- Stage: type ----------------------------------------------------- -->
+      <div class="stage" id="stage-type" hidden>
+        <div class="stage-intro">
+          <h2>Your type</h2>
+          <p>Email clients can&rsquo;t load your website&rsquo;s fonts, so
+            these are the ones every inbox already has. Pick the nearest
+            to your brand.</p>
+        </div>
+        <div class="group">
+          <div class="field">
+            <label for="f-heading">Headings</label>
+            <select id="f-heading" data-key="headingFont"></select>
+          </div>
+          <div class="field">
+            <label for="f-body">Body text</label>
+            <select id="f-body" data-key="bodyFont"></select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-quiet" type="button" data-stage="colours">Back</button>
+          <span class="spacer"></span>
+          <button class="btn btn-go" type="button" data-stage="edges">Next: borders</button>
+        </div>
+      </div>
+
+      <!-- Stage: borders -------------------------------------------------- -->
+      <div class="stage" id="stage-edges" hidden>
+        <div class="stage-intro">
+          <h2>Your borders</h2>
+          <p>The edge around cards and buttons. None at all is a perfectly
+            good answer.</p>
+        </div>
+        <div class="group">
+          <div class="field">
+            <label for="b-width">Thickness</label>
+            <div class="range-row">
+              <input type="range" id="b-width" data-key="borderWidth" min="0" max="6" step="1">
+              <output for="b-width" id="b-width-out"></output>
+            </div>
+          </div>
+          <div class="field">
+            <div class="color-row" style="padding:0;">
+              <label for="c-borderColor">Colour</label>
+              <span class="color-pair">
+                <input type="color" id="c-borderColor" data-key="borderColor" aria-label="Border colour">
+                <input type="text" data-key="borderColor" aria-label="Border colour hex" maxlength="7" spellcheck="false" autocomplete="off">
+              </span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-radius">Corner radius</label>
+            <div class="range-row">
+              <input type="range" id="b-radius" data-key="radius" min="0" max="24" step="1">
+              <output for="b-radius" id="b-radius-out"></output>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-quiet" type="button" data-stage="type">Back</button>
+          <span class="spacer"></span>
+          <button class="btn btn-go" type="button" data-stage="review">Review</button>
+        </div>
+      </div>
+
+      <!-- Stage: review --------------------------------------------------- -->
+      <div class="stage" id="stage-review" hidden>
+        <div class="stage-intro">
+          <h2>Your design guide</h2>
+          <p>This is what &ldquo;follow my design&rdquo; follows. Click any
+            step above to change it.</p>
+        </div>
+        <dl class="review" id="review"></dl>
+
+        <div class="btn-row">
+          <button class="btn btn-go" type="button" id="copy-guide">Copy the guide</button>
+          <button class="btn" type="button" id="reset">Start over</button>
+        </div>
+        <p class="copy-state" id="copy-state" aria-live="polite"></p>
+        <p class="note">This page doesn&rsquo;t save anything &mdash; it&rsquo;s
+          a sample of the app&rsquo;s onboarding, not the app, and your logo
+          never leaves this tab. In idiosync, this is where your design
+          gets saved to your shop.</p>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         The pane: the sample email, as a preview or as its HTML.
+         ================================================================ -->
+    <div class="panel pane">
+      <div class="pane-bar">
+        <div class="seg" role="group" aria-label="View" id="view">
+          <button type="button" data-view="preview" aria-pressed="true">Preview</button>
+          <button type="button" data-view="html" aria-pressed="false">HTML</button>
+        </div>
+        <div class="seg" role="group" aria-label="Device" id="device">
+          <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+      <div class="canvas" id="canvas">
+        <!-- An iframe, not a div: the email's own styles stay in the email
+             and the page's stay out of it, which is also how an inbox sees
+             it. srcdoc means no file to fetch, so it works off file:// too. -->
+        <iframe id="preview" title="Sample email preview"></iframe>
+        <div id="code-wrap" hidden>
+          <div class="code-head">
+            <span>The sample email, with your design in it.</span>
+            <button class="btn" type="button" id="copy-html">Copy HTML</button>
+          </div>
+          <pre class="code" id="code"></pre>
+          <p class="copy-state" id="copy-html-state" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 idiosync</span>
+    <span><a href="strategy.html">Strategy</a> &nbsp;&middot;&nbsp; <a href="design-guide.html">Design guide</a> &nbsp;&middot;&nbsp; <a href="pricing.html">Pricing</a> &nbsp;&middot;&nbsp; <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+/* The design guide.
+
+   One state object, one render that rebuilds the sample email from it,
+   no framework and no storage. The dev rebuilding this in the app should
+   read DEFAULTS, FONTS and buildEmail() as the spec: DEFAULTS is the
+   shape of a saved design guide, and buildEmail() is what "follow my
+   design" does with one. The stage switching is only what makes it
+   clickable here. */
+(function () {
+  /* Email-safe stacks only. A web font in an email is a promise most
+     inboxes break, so the list is the fonts every inbox already has. */
+  var FONTS = {
+    helvetica: { label: 'Helvetica / Arial',  stack: 'Helvetica, Arial, sans-serif' },
+    georgia:   { label: 'Georgia',            stack: "Georgia, 'Times New Roman', Times, serif" },
+    verdana:   { label: 'Verdana',            stack: 'Verdana, Geneva, sans-serif' },
+    trebuchet: { label: 'Trebuchet',          stack: "'Trebuchet MS', Tahoma, sans-serif" },
+    times:     { label: 'Times New Roman',    stack: "'Times New Roman', Times, serif" },
+    courier:   { label: 'Courier',            stack: "'Courier New', Courier, monospace" }
+  };
+
+  /* The shape of a design guide, and where everyone starts. Plain
+     enough to look like nothing was chosen yet. */
+  var DEFAULTS = {
+    logo: '',              /* data URL here; a file URL in the app */
+    logoName: '',
+    logoAlign: 'center',   /* left | center | right */
+    headerBg: '#ffffff',
+    pageBg: '#f4f4f4',
+    cardBg: '#ffffff',
+    footerBg: '#f4f4f4',
+    headingFont: 'helvetica',
+    bodyFont: 'helvetica',
+    borderWidth: 1,        /* px, 0-6 */
+    borderColor: '#e3e3e3',
+    radius: 8              /* px, 0-24 */
+  };
+
+  /* What the HTML tab shows in place of the logo. The real data URL is
+     tens of kilobytes of base64 nobody wants to scroll past, and in the
+     app the logo is a hosted file anyway, so this is the honest stand-in. */
+  var LOGO_URL_SHOWN = 'https://cdn.shopify.com/your-shop/logo.png';
+
+  var g = clone(DEFAULTS);
+
+  var preview   = document.getElementById('preview');
+  var canvas    = document.getElementById('canvas');
+  var codeWrap  = document.getElementById('code-wrap');
+  var code      = document.getElementById('code');
+  var review    = document.getElementById('review');
+  var logoInput = document.getElementById('logo-input');
+  var logoFile  = document.getElementById('logo-file');
+  var logoThumb = document.getElementById('logo-thumb');
+  var logoName  = document.getElementById('logo-name');
+  var view      = 'preview';
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* Pick a readable ink for a background: the site's #303030 on light,
+     white on dark. Without this a merchant who picks a navy header gets
+     dark text on navy and blames the app. */
+  function inkOn(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    var r = (n >> 16) & 255, gg = (n >> 8) & 255, b = n & 255;
+    var lum = (0.299 * r + 0.587 * gg + 0.114 * b) / 255;
+    return lum > 0.6 ? '#303030' : '#ffffff';
+  }
+
+  /* ---- the email ----------------------------------------------------
+
+     Table-based, inline styles, 600px -- the shape an inbox actually
+     renders, same as the six inspo emails. The copy is a sample; what
+     matters is that every value in the guide lands somewhere visible. */
+  function buildEmail(logoSrc) {
+    var h = FONTS[g.headingFont].stack;
+    var b = FONTS[g.bodyFont].stack;
+    var border = g.borderWidth > 0 ? g.borderWidth + 'px solid ' + g.borderColor : '0';
+    var r = g.radius + 'px';
+    var headerInk = inkOn(g.headerBg);
+    var cardInk = inkOn(g.cardBg);
+    var footerInk = inkOn(g.footerBg);
+    var pageInk = inkOn(g.pageBg);
+    var align = g.logoAlign;
+
+    var logo = logoSrc
+      ? '<img src="' + esc(logoSrc) + '" alt="Your shop" width="160" style="display:inline-block;border:0;outline:none;max-width:160px;max-height:64px;width:auto;height:auto;">'
+      : '<span style="font-family:' + h + ';font-size:22px;letter-spacing:-0.01em;color:' + headerInk + ';">Your logo</span>';
+
+    var btn =
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0;">\n' +
+      '              <tr>\n' +
+      '                <td style="border:' + border + ';border-radius:' + r + ';background:' + cardInk + ';">\n' +
+      '                  <a href="#" style="display:inline-block;padding:12px 22px;font-family:' + b + ';font-size:15px;color:' + inkOn(cardInk) + ';text-decoration:none;border-radius:' + r + ';">Shop the new season</a>\n' +
+      '                </td>\n' +
+      '              </tr>\n' +
+      '            </table>';
+
+    function card(title, body, extra) {
+      return '' +
+        '        <tr>\n' +
+        '          <td style="padding:0 24px 16px;">\n' +
+        '            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + g.cardBg + ';border:' + border + ';border-radius:' + r + ';">\n' +
+        '              <tr>\n' +
+        '                <td style="padding:24px;">\n' +
+        '                  <h2 style="margin:0 0 8px;font-family:' + h + ';font-size:20px;line-height:1.3;font-weight:bold;color:' + cardInk + ';">' + title + '</h2>\n' +
+        '                  <p style="margin:0;font-family:' + b + ';font-size:15px;line-height:1.6;color:' + cardInk + ';">' + body + '</p>\n' +
+        (extra || '') +
+        '                </td>\n' +
+        '              </tr>\n' +
+        '            </table>\n' +
+        '          </td>\n' +
+        '        </tr>\n';
+    }
+
+    return '' +
+      '<!DOCTYPE html>\n' +
+      '<html lang="en">\n' +
+      '<head>\n' +
+      '  <meta charset="UTF-8">\n' +
+      '  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+      '  <title>Sample email</title>\n' +
+      '</head>\n' +
+      '<body style="margin:0;padding:0;background:' + g.pageBg + ';">\n' +
+      '  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:' + g.pageBg + ';">\n' +
+      '    <tr>\n' +
+      '      <td align="center" style="padding:24px 12px;">\n' +
+      '      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">\n' +
+      '        <!-- header -->\n' +
+      '        <tr>\n' +
+      '          <td align="' + align + '" style="padding:24px;background:' + g.headerBg + ';border-radius:' + r + ' ' + r + ' 0 0;">\n' +
+      '            ' + logo + '\n' +
+      '          </td>\n' +
+      '        </tr>\n' +
+      '        <tr><td style="height:16px;line-height:16px;font-size:0;">&nbsp;</td></tr>\n' +
+      '        <!-- hero card -->\n' +
+      card('The new season is in',
+           'Twelve new pieces, made in small runs. When they\'re gone, they\'re gone.',
+           '                  <div style="height:18px;line-height:18px;font-size:0;">&nbsp;</div>\n' +
+           '            ' + btn + '\n') +
+      '        <!-- second card -->\n' +
+      card('Free returns, always',
+           'If it isn\'t right, send it back within 30 days. No forms, no fuss.') +
+      '        <!-- footer -->\n' +
+      '        <tr>\n' +
+      '          <td align="center" style="padding:24px;background:' + g.footerBg + ';border-radius:0 0 ' + r + ' ' + r + ';">\n' +
+      '            <p style="margin:0 0 6px;font-family:' + b + ';font-size:13px;line-height:1.5;color:' + footerInk + ';">Your Shop &middot; 123 Main Street, Anytown</p>\n' +
+      '            <p style="margin:0;font-family:' + b + ';font-size:13px;line-height:1.5;color:' + footerInk + ';"><a href="#" style="color:' + footerInk + ';">Unsubscribe</a></p>\n' +
+      '          </td>\n' +
+      '        </tr>\n' +
+      '      </table>\n' +
+      '      </td>\n' +
+      '    </tr>\n' +
+      '  </table>\n' +
+      '</body>\n' +
+      '</html>\n';
+  }
+
+  /* ---- rendering ---------------------------------------------------- */
+
+  function render() {
+    /* The preview gets the real logo; the HTML tab gets the stand-in URL. */
+    preview.srcdoc = buildEmail(g.logo);
+    code.textContent = buildEmail(g.logo ? LOGO_URL_SHOWN : '');
+    renderReview();
+  }
+
+  function renderReview() {
+    var rows = [
+      ['Logo', g.logo ? g.logoName : 'None yet'],
+      ['Logo sits', { left: 'Left', center: 'Centre', right: 'Right' }[g.logoAlign]],
+      ['Header background', g.headerBg],
+      ['Page background', g.pageBg],
+      ['Card background', g.cardBg],
+      ['Footer background', g.footerBg],
+      ['Heading font', FONTS[g.headingFont].label],
+      ['Body font', FONTS[g.bodyFont].label],
+      ['Border', g.borderWidth > 0 ? g.borderWidth + 'px ' + g.borderColor : 'None'],
+      ['Corner radius', g.radius + 'px']
+    ];
+    review.innerHTML = rows.map(function (row) {
+      return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    }).join('');
+  }
+
+  function guideText() {
+    return [
+      'My idiosync design guide',
+      '',
+      'Logo: ' + (g.logo ? g.logoName + ', ' : 'none yet, ') + 'aligned ' + g.logoAlign,
+      'Header background: ' + g.headerBg,
+      'Page background: ' + g.pageBg,
+      'Card background: ' + g.cardBg,
+      'Footer background: ' + g.footerBg,
+      'Heading font: ' + FONTS[g.headingFont].stack,
+      'Body font: ' + FONTS[g.bodyFont].stack,
+      'Border: ' + (g.borderWidth > 0 ? g.borderWidth + 'px solid ' + g.borderColor : 'none'),
+      'Corner radius: ' + g.radius + 'px'
+    ].join('\n');
+  }
+
+  /* Put every control back in step with the state -- on load and after
+     "Start over". */
+  function syncControls() {
+    document.querySelectorAll('.color-pair input').forEach(function (input) {
+      input.value = g[input.getAttribute('data-key')];
+      input.removeAttribute('aria-invalid');
+    });
+    document.getElementById('f-heading').value = g.headingFont;
+    document.getElementById('f-body').value = g.bodyFont;
+    document.getElementById('b-width').value = g.borderWidth;
+    document.getElementById('b-radius').value = g.radius;
+    document.getElementById('b-width-out').textContent = g.borderWidth + 'px';
+    document.getElementById('b-radius-out').textContent = g.radius + 'px';
+    press(document.getElementById('align'), 'data-align', g.logoAlign);
+    logoFile.hidden = !g.logo;
+    logoThumb.src = g.logo || '';
+    logoName.textContent = g.logoName;
+    logoInput.value = '';
+  }
+
+  function press(group, attr, value) {
+    group.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value));
+    });
+  }
+
+  /* ---- stages ------------------------------------------------------- */
+
+  function showStage(name) {
+    document.querySelectorAll('.stage').forEach(function (s) {
+      s.hidden = s.id !== 'stage-' + name;
+    });
+    document.querySelectorAll('#rail button').forEach(function (b) {
+      if (b.getAttribute('data-stage') === name) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-stage]');
+    if (b) showStage(b.getAttribute('data-stage'));
+  });
+
+  /* ---- wiring: logo ------------------------------------------------- */
+
+  logoInput.addEventListener('change', function () {
+    var file = logoInput.files && logoInput.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      g.logo = reader.result;
+      g.logoName = file.name;
+      logoThumb.src = g.logo;
+      logoName.textContent = file.name;
+      logoFile.hidden = false;
+      render();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('logo-remove').addEventListener('click', function () {
+    g.logo = '';
+    g.logoName = '';
+    logoFile.hidden = true;
+    logoInput.value = '';
+    render();
+  });
+
+  document.getElementById('align').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-align]');
+    if (!b) return;
+    g.logoAlign = b.getAttribute('data-align');
+    press(this, 'data-align', g.logoAlign);
+    render();
+  });
+
+  /* ---- wiring: colours ---------------------------------------------- */
+
+  /* Swatch and hex text are a pair per key. The swatch is always a valid
+     #rrggbb; the text box is checked and only applied when it is one,
+     so a half-typed "#30" never paints the email. */
+  document.querySelectorAll('.color-pair input').forEach(function (input) {
+    var key = input.getAttribute('data-key');
+    var isText = input.type === 'text';
+    input.addEventListener('input', function () {
+      var v = input.value.trim().toLowerCase();
+      if (isText && v && v.charAt(0) !== '#') v = '#' + v;
+      if (isText && v.length === 4 && /^#[0-9a-f]{3}$/.test(v)) {
+        v = '#' + v[1] + v[1] + v[2] + v[2] + v[3] + v[3];
+      }
+      var ok = /^#[0-9a-f]{6}$/.test(v);
+      if (isText) input.setAttribute('aria-invalid', String(!ok && v.length >= 7));
+      if (!ok) return;
+      g[key] = v;
+      /* keep the other half of the pair in step */
+      document.querySelectorAll('.color-pair input[data-key="' + key + '"]').forEach(function (other) {
+        if (other !== input) other.value = v;
+      });
+      render();
+    });
+    if (isText) {
+      input.addEventListener('blur', function () {
+        input.value = g[key];
+        input.removeAttribute('aria-invalid');
+      });
+    }
+  });
+
+  /* ---- wiring: type ------------------------------------------------- */
+
+  ['f-heading', 'f-body'].forEach(function (id) {
+    var sel = document.getElementById(id);
+    sel.innerHTML = Object.keys(FONTS).map(function (k) {
+      return '<option value="' + k + '" style="font-family:' + esc(FONTS[k].stack) + '">' + esc(FONTS[k].label) + '</option>';
+    }).join('');
+    sel.addEventListener('change', function () {
+      g[sel.getAttribute('data-key')] = sel.value;
+      render();
+    });
+  });
+
+  /* ---- wiring: borders ---------------------------------------------- */
+
+  [['b-width', 'borderWidth'], ['b-radius', 'radius']].forEach(function (pair) {
+    var input = document.getElementById(pair[0]);
+    var out = document.getElementById(pair[0] + '-out');
+    input.addEventListener('input', function () {
+      g[pair[1]] = Number(input.value);
+      out.textContent = input.value + 'px';
+      render();
+    });
+  });
+
+  /* ---- wiring: the pane --------------------------------------------- */
+
+  document.getElementById('view').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-view]');
+    if (!b) return;
+    view = b.getAttribute('data-view');
+    press(this, 'data-view', view);
+    preview.hidden = view !== 'preview';
+    codeWrap.hidden = view !== 'html';
+  });
+
+  document.getElementById('device').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-device]');
+    if (!b) return;
+    var device = b.getAttribute('data-device');
+    press(this, 'data-device', device);
+    canvas.classList.toggle('mobile', device === 'mobile');
+  });
+
+  /* ---- copying ------------------------------------------------------ */
+
+  /* Two routes, same as the inspo and strategy pages: the async clipboard
+     API refuses on an insecure context, a stale gesture and an unfocused
+     document, all as NotAllowedError, and execCommand survives some. */
+  function copy(text, stateEl, okMsg, failMsg) {
+    function ok()   { stateEl.textContent = okMsg; }
+    function fail() { stateEl.textContent = failMsg; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, function () { legacy(text, ok, fail); });
+    } else {
+      legacy(text, ok, fail);
+    }
+  }
+
+  function legacy(text, ok, fail) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done ? ok() : fail();
+    } catch (e) {
+      fail();
+    }
+  }
+
+  document.getElementById('copy-guide').addEventListener('click', function () {
+    copy(guideText(), document.getElementById('copy-state'),
+      'Copied. Paste it wherever you keep your brand notes.',
+      'Couldn’t copy — select the list above and copy it by hand.');
+  });
+
+  document.getElementById('copy-html').addEventListener('click', function () {
+    copy(code.textContent, document.getElementById('copy-html-state'),
+      'Copied.',
+      'Couldn’t copy — select the code above and copy it by hand.');
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    g = clone(DEFAULTS);
+    syncControls();
+    render();
+    showStage('logo');
+  });
+
+  syncControls();
+  render();
+})();
+</script>
+
+</body>
+</html>
