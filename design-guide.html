@@ -179,37 +179,20 @@
     .panel h3 { margin: 0 0 8px; font-size: 0.95rem; font-weight: 600; }
     .panel p { margin: 0 0 14px; }
 
-    /* The sidebar. Sticky on a wide screen, so the controls stay beside
-       the email while the email is taller than the window. */
-    .guide { padding: 22px; position: sticky; top: 16px; }
+    /* The sidebar. Every stage is laid out, top to bottom, and you work
+       down it by scrolling -- no step rail, no Back / Next (Shep's call,
+       2026-12-17: there is no reason to hide anything behind buttons).
+       That makes the guide the tall column, so it scrolls with the page
+       and it is the EMAIL that is sticky -- see .pane. */
+    .guide { padding: 22px; }
 
-    /* The step rail. Every step opens from here, in any order -- the
-       same "nothing is a gate" rule the strategy page keeps. */
-    .rail {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 0 0 20px;
-      padding: 0;
-      list-style: none;
+    /* One stage after another, split by a rule a little heavier in air
+       than the .group rules inside a stage, so the four read as four. */
+    .stage + .stage {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-strong);
     }
-    .rail button {
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      color: inherit;
-      font-family: inherit;
-      font-size: 0.825rem;
-      cursor: pointer;
-      transition: border-color .15s ease, box-shadow .15s ease;
-    }
-    .rail button:hover { border-color: var(--border-strong); }
-    .rail button[aria-current="step"] {
-      border-color: var(--ink);
-      box-shadow: inset 0 0 0 1px var(--ink);
-    }
-
     .stage-intro { margin-bottom: 18px; }
 
     .group { padding: 14px 0; border-top: 1px solid var(--border); }
@@ -243,7 +226,6 @@
 
     .btn:focus-visible,
     .seg button:focus-visible,
-    .rail button:focus-visible,
     input:focus-visible,
     select:focus-visible,
     .upload input:focus-visible + .btn { outline: 2px solid var(--ink); outline-offset: 1px; }
@@ -386,7 +368,13 @@
     .note { margin: 14px 0 0; font-size: 0.85rem; line-height: 1.5; }
 
     /* --- the pane: Preview / HTML, Desktop / Mobile --------------------- */
-    .pane { overflow: hidden; }
+    /* Sticky on a wide screen, so the email stays beside whichever stage
+       you have scrolled down to. The iframe and the code block are capped
+       at the window's height (less the pane bar, the canvas padding and
+       the sticky offset, ~140px) so the whole pane fits on a short
+       laptop screen instead of losing its bottom edge; the email scrolls
+       inside its own frame, as it would in an inbox. */
+    .pane { overflow: hidden; position: sticky; top: 16px; }
     .pane-bar {
       display: flex;
       flex-wrap: wrap;
@@ -405,7 +393,7 @@
       display: block;
       width: 100%;
       max-width: 600px;
-      height: 620px;
+      height: min(620px, calc(100vh - 140px));
       margin: 0 auto;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -423,7 +411,7 @@
     }
     .code {
       margin: 0;
-      max-height: 620px;
+      max-height: min(620px, calc(100vh - 180px));
       overflow: auto;
       padding: 16px;
       border: 1px solid var(--border);
@@ -448,10 +436,12 @@
     [hidden] { display: none !important; }
 
     /* Below 900px the sidebar and the email stop fitting side by side;
-       stack them, guide first, and let the sidebar stop being sticky. */
+       stack them, guide first, and let the email stop being sticky. */
     @media (max-width: 900px) {
       .editor { grid-template-columns: 1fr; gap: 16px; }
-      .guide { position: static; }
+      .pane { position: static; }
+      .canvas iframe { height: 620px; }
+      .code { max-height: 620px; }
     }
     @media (max-width: 600px) {
       :root { --gutter: 18px; }
@@ -515,18 +505,11 @@
   <section class="editor wrap" aria-label="Design guide">
 
     <!-- ================================================================
-         The sidebar: the guide. One stage at a time; the rail opens any
-         of them, so the order is a suggestion.
+         The sidebar: the guide. Every stage is laid out in one column,
+         top to bottom, and you work down it by scrolling -- nothing is
+         behind a button (Shep's call, 2026-12-17).
          ================================================================ -->
     <div class="panel guide">
-      <ol class="rail" id="rail">
-        <li><button type="button" data-stage="logo" aria-current="step">1 Logo</button></li>
-        <li><button type="button" data-stage="colours">2 Colours</button></li>
-        <li><button type="button" data-stage="type">3 Type</button></li>
-        <li><button type="button" data-stage="edges">4 Borders</button></li>
-        <li><button type="button" data-stage="review">Review</button></li>
-      </ol>
-
       <!-- Stage: logo ---------------------------------------------------- -->
       <div class="stage" id="stage-logo">
         <div class="stage-intro">
@@ -559,15 +542,10 @@
             <button type="button" data-align="right" aria-pressed="false">Right</button>
           </div>
         </div>
-
-        <div class="btn-row">
-          <span class="spacer"></span>
-          <button class="btn btn-go" type="button" data-stage="colours">Next: colours</button>
-        </div>
       </div>
 
       <!-- Stage: colours -------------------------------------------------- -->
-      <div class="stage" id="stage-colours" hidden>
+      <div class="stage" id="stage-colours">
         <div class="stage-intro">
           <h2>Your colours</h2>
           <p>Four backgrounds, from the top of the email down. Leave any of
@@ -606,16 +584,10 @@
             </span>
           </div>
         </div>
-
-        <div class="btn-row">
-          <button class="btn btn-quiet" type="button" data-stage="logo">Back</button>
-          <span class="spacer"></span>
-          <button class="btn btn-go" type="button" data-stage="type">Next: type</button>
-        </div>
       </div>
 
       <!-- Stage: type ----------------------------------------------------- -->
-      <div class="stage" id="stage-type" hidden>
+      <div class="stage" id="stage-type">
         <div class="stage-intro">
           <h2>Your type</h2>
           <p>Email clients can&rsquo;t load your website&rsquo;s fonts, so
@@ -632,16 +604,10 @@
             <select id="f-body" data-key="bodyFont"></select>
           </div>
         </div>
-
-        <div class="btn-row">
-          <button class="btn btn-quiet" type="button" data-stage="colours">Back</button>
-          <span class="spacer"></span>
-          <button class="btn btn-go" type="button" data-stage="edges">Next: borders</button>
-        </div>
       </div>
 
       <!-- Stage: borders -------------------------------------------------- -->
-      <div class="stage" id="stage-edges" hidden>
+      <div class="stage" id="stage-edges">
         <div class="stage-intro">
           <h2>Your borders</h2>
           <p>The edge around cards and buttons. None at all is a perfectly
@@ -672,20 +638,14 @@
             </div>
           </div>
         </div>
-
-        <div class="btn-row">
-          <button class="btn btn-quiet" type="button" data-stage="type">Back</button>
-          <span class="spacer"></span>
-          <button class="btn btn-go" type="button" data-stage="review">Review</button>
-        </div>
       </div>
 
       <!-- Stage: review --------------------------------------------------- -->
-      <div class="stage" id="stage-review" hidden>
+      <div class="stage" id="stage-review">
         <div class="stage-intro">
           <h2>Your design guide</h2>
-          <p>This is what &ldquo;follow my design&rdquo; follows. Click any
-            step above to change it.</p>
+          <p>This is what &ldquo;follow my design&rdquo; follows. Change
+            anything above and it changes here too.</p>
         </div>
         <dl class="review" id="review"></dl>
 
@@ -974,23 +934,6 @@
     });
   }
 
-  /* ---- stages ------------------------------------------------------- */
-
-  function showStage(name) {
-    document.querySelectorAll('.stage').forEach(function (s) {
-      s.hidden = s.id !== 'stage-' + name;
-    });
-    document.querySelectorAll('#rail button').forEach(function (b) {
-      if (b.getAttribute('data-stage') === name) b.setAttribute('aria-current', 'step');
-      else b.removeAttribute('aria-current');
-    });
-  }
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-stage]');
-    if (b) showStage(b.getAttribute('data-stage'));
-  });
-
   /* ---- wiring: logo ------------------------------------------------- */
 
   logoInput.addEventListener('change', function () {
@@ -1148,7 +1091,8 @@
     g = clone(DEFAULTS);
     syncControls();
     render();
-    showStage('logo');
+    /* Back to the top of the guide, where step one is. */
+    document.querySelector('.guide').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   syncControls();

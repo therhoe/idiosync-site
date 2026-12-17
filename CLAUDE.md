@@ -655,11 +655,18 @@ template library.
 
 **The list is Shep's and it holds at that list**: logo upload + left /
 centre / right; header, page, card and footer backgrounds; heading and
-body fonts; border thickness, colour and radius. Four sidebar stages
-(Logo, Colours, Type, Borders) plus a Review, all reachable from a step
-rail in any order — the strategy page's "nothing is a gate" rule. Add
-presets, themes, suggested palettes or "brands like yours" and it becomes
-the builder the product refuses to be.
+body fonts; border thickness, colour and radius. Add presets, themes,
+suggested palettes or "brands like yours" and it becomes the builder the
+product refuses to be.
+
+**All four stages (Logo, Colours, Type, Borders) plus the Review are laid
+out in one column, and you work down it by scrolling** (Shep's call,
+2026-12-17, the same day it shipped). It first shipped as a pill step
+rail across the top with Back / Next rows, one stage visible at a time;
+Shep's reasoning for taking that out was that there is no reason to hide
+anything behind buttons. Don't put a stepper, tabs or an accordion back
+on it — a long column is the design, not a gap. That is also the
+strategy page's "nothing is a gate" rule taken one step further.
 
 **What the dev should read as the spec**: `DEFAULTS` in the script is the
 shape of a saved design guide, `FONTS` is the email-safe font list, and
@@ -679,7 +686,7 @@ get dark text. The sample button is the card's ink, inverted. There is no
 one — if the app grows a brand accent, this is where it goes.
 
 **Nothing is saved**, same as strategy: no backend, no localStorage. The
-Review stage has "Copy the guide" (text) and the HTML tab has "Copy HTML";
+Review section at the foot of the guide has "Copy the guide" (text) and the HTML tab has "Copy HTML";
 both use the two-route clipboard code, and like the other pages that
 **can't be verified through the handoff in the preview** — click each
 once in a real browser.
@@ -691,10 +698,16 @@ the page's never meet — which is also how an inbox sees it.
 
 **No filled buttons** — chosen states are the aria-pressed ink ring.
 
-**Layout**: the sidebar is 320px and sticky; the pane gets the rest of
-the 1040 wrap (~650px), just enough for a 600px email at real width.
-Below 900px they stack, guide first. Mobile toggle narrows the iframe to
-375px.
+**Layout**: the sidebar is 320px; the pane gets the rest of the 1040
+wrap (~650px), just enough for a 600px email at real width. **The pane
+is sticky, not the sidebar** — with every stage laid out, the guide is
+the tall column and scrolls with the page, and the email stays beside
+whichever stage you are on. The iframe and the code block are capped at
+`100vh − ~140px` so the sticky pane fits a short laptop screen; the
+email scrolls inside its frame. Below 900px they stack, guide first, the
+pane stops being sticky and the email goes back to a fixed 620px.
+Mobile toggle narrows the iframe to 375px. "Start over" scrolls back to
+the top of the guide.
 
 Verified 2026-12-17: logo upload (a real PNG through the file input),
 all three alignments, every colour via the hex box (with and without
