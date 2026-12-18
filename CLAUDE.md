@@ -253,6 +253,9 @@ The copy is Shep's now. The scaffold's draft marketing copy is gone.
   (2026-12-16). A public sample of the app's onboarding. See below.
 - `design-guide.html` — "Build your design guide" (2026-12-17). Step 2
   of the onboarding, shaped like the app's blast editor. See below.
+- `analytics.html` — "How your email is doing" (2026-12-17). A sample
+  analytics dashboard with made-up numbers, in two versions — the full
+  one and a cut-down one below it, for comparison. See below.
 - `privacy.html` — the privacy policy (2026-12-11). See Status. Set in
   `--font-ui` like the calculator: dense reference text that needs bold
   labels, which Bryndan's one weight cannot give it.
@@ -323,7 +326,7 @@ one of them cost something to find.
 
 **`--header-h` is still 73px** — 14 + a 44px row + 14 + the 1px rule —
 and `.site-header .bar` still carries `min-height: var(--header-h)` on
-all six pages: **the bar IS the token, by definition, at every width.**
+all seven pages: **the bar IS the token, by definition, at every width.**
 That floor existed to stop the header collapsing to the wordmark (~61px)
 when the install pill came off and dragging the pinned beta box up with
 it. Nothing hangs off the rule any more, so it is now just an even
@@ -412,20 +415,21 @@ are templates for other people's brands, not for idiosync. The site chrome
 around them is Bryndan as usual.
 
 **Chrome styles are duplicated across `index.html`, `templates.html`,
-`pricing.html`, `privacy.html`, `strategy.html` and `design-guide.html`**
+`pricing.html`, `privacy.html`, `strategy.html`, `design-guide.html` and
+`analytics.html`**
 — tokens, header,
 footer, the narrow-header fixes. A
 Jekyll layout is the right fix and the Jekyll section already says so, but
 the local preview server doesn't run Jekyll, so a layout can't be
 eyeballed before it ships. Do that refactor when there's a way to verify
 it; until then, **a change to the header or the tokens has to be made in
-all six files.** See "The header, now that there are three links in
+all seven files.** See "The header, now that there are four links in
 it" below.
 
 **The homepage header carries nav links** (2026-10-14, Shep's call), plain
 underlined text rather than pills. They were added beside the install pill
 and outlived it: since 2026-10-24 they are the only things in the header
-besides the wordmark. They drop out together below 400px, and the footer
+besides the wordmark. They drop out together below 490px, and the footer
 carries them on every page, which is what keeps the site reachable on a
 phone.
 
@@ -518,43 +522,45 @@ something nothing could deliver. The total is now the last thing in the
 panel, which is honest: buying happens in Shopify, when there is a Shopify
 listing to buy it from.
 
-## The header, now that there are three links in it
+## The header, now that there are four links in it
 
-Mark, "Strategy", "Design guide" and "Pricing". The install pill came off
-on 2026-10-24; "A little inspo" came off on 2026-12-11 when that page was
-unlisted; "Strategy" went in on 2026-12-16 and "Design guide" on
-2026-12-17. The install button lives in the hero now, not here — don't
-put a pill back in this row to match it.
+Mark, "Strategy", "Design guide", "Analytics" and "Pricing". The install
+pill came off on 2026-10-24; "A little inspo" came off on 2026-12-11
+when that page was unlisted; "Strategy" went in on 2026-12-16, "Design
+guide" and "Analytics" on 2026-12-17. The install button lives in the
+hero now, not here — don't put a pill back in this row to match it.
 
 Bryndan is wide and this is the row where that costs something.
-**Measured with the real face, not eyeballed** (2026-12-17): the three
-links are 182px (60 + 79 + 43) and need ~356px of viewport even with the
-compact brand — at 360px they had 4px to spare, so the old 340px cut no
-longer covered them. Two numbers now, in a header-only pair of blocks:
+**Measured with the real face, not eyeballed** (2026-12-17): the four
+links are 246px (61 + 79 + 63 + 43). With the compact brand they
+overflow below ~450px of viewport. Two numbers, in a header-only pair of
+blocks:
 
-- **links drop out below 400px** (`max-width: 399px`) — 28px of slack at
-  399 with a desktop scrollbar eating some of it, ~44px without;
-- **the compact brand holds to 460px** (`max-width: 460px`) — 89px of
-  slack at 460, 43px at 461 where the full-size brand comes back.
+- **links drop out below 490px** (`max-width: 489px`) — 42px of slack
+  at 490;
+- **the compact brand holds to 560px** (`max-width: 560px`) — 112px of
+  slack at 560, 58px at 561 where the full-size brand comes back.
 
-So every phone narrower than 400px (the 375px iPhones included) gets the
-wordmark alone; 400px and up get all three links. The footer carries
-every link at every width. No horizontal overflow on any of the six pages
-at 320/345/375/399/400/430/460/461/520/768px.
+**That means every phone gets the wordmark alone** — the widest common
+phone is 430px. That is the cost of the fourth link, and it was paid
+knowingly: CLAUDE.md predicted it when the third link went in. The
+footer carries every link at every width. No horizontal overflow on any
+of the seven pages at 320/375/430/489/490/520/560/561/600/768px.
 
-The compact-brand lines used to live in a 420px block. They moved out so
-pricing's 420px block (the preset grid) could stay where it was; index's
-420px block is now just its old `--header-h` comment.
+(With three links the numbers were 400px and 460px, and with two, 340px
+and 420px. The compact-brand lines moved out of the old 420px blocks so
+pricing's 420px block — the preset grid — could stay where it was.)
 
 **Anything that joins this row needs re-measuring, not eyeballing.** A
-fourth link means pushing the cut wider still, and past ~460px the
-header is a bare wordmark on most phones.
+fifth link doesn't fit a tablet-sized cut either; at that point the
+answer is a shorter label or the footer, not a wider breakpoint.
 
-That breakpoint and the whole chrome block are duplicated in **six**
+That breakpoint and the whole chrome block are duplicated in **seven**
 files: `index.html`, `templates.html`, `pricing.html`, `privacy.html`,
-`strategy.html`, `design-guide.html`. A Jekyll layout is still the right
-fix and still can't be eyeballed on the static preview server. Until
-then, a change to the header or the tokens is a change to six files.
+`strategy.html`, `design-guide.html`, `analytics.html`. A Jekyll layout
+is still the right fix and still can't be eyeballed on the static
+preview server. Until then, a change to the header or the tokens is a
+change to seven files.
 
 ## Strategy
 
@@ -715,6 +721,140 @@ all three alignments, every colour via the hex box (with and without
 present, no base64), the mobile toggle (375px), the review rows and
 Start over. No console errors; no overflow at 375px.
 
+## Analytics
+
+`analytics.html`, added 2026-12-17 at Shep's request: "a dashboard (fake
+numbers) that shows all the metrics/analytics that Klaviyo provides in
+its app". It is a sample of idiosync's analytics screen, in the same
+spirit as the strategy and design guide pages — a reference for the dev
+and a preview for a merchant.
+
+**The h1 ("How your email is doing") and the intro paragraph are
+Claude's placeholders** and should be replaced with Shep's, like the
+pricing paragraph. The page never names Klaviyo; whether to is Shep's
+call.
+
+**The metric set mirrors Klaviyo's overview dashboard cards**, checked
+against Klaviyo's help center on 2026-12-17: attributed revenue (and its
+share of total store revenue, split campaigns / flows), campaign
+performance (recipients, open, click, placed order rate, revenue per
+recipient, top 5 campaigns by revenue), flow performance (per flow),
+deliverability (delivered, bounce, spam complaint, unsubscribe rates),
+audience, subscriber growth, sign-up forms (views, submits, submit rate)
+and benchmarks (poor / fair / good / excellent against a peer median).
+Attributed revenue is credited to the **send date**, as Klaviyo does,
+and the page says so.
+
+**Left out on purpose:**
+- **SMS.** Klaviyo's dashboards split email and text; idiosync is email,
+  and showing SMS numbers on idiosync's site would promise a channel the
+  app doesn't have. Add it only if the app gets it.
+- Klaviyo's custom reports, predictive analytics (CLV, churn), RFM and
+  the paid Marketing Analytics add-on — reporting products, not the
+  dashboard.
+
+**The tension with the pitch is real and was Shep's to call.** A page
+of every metric is the opposite of "no bells, no whistles"; the
+argument for it is that these are the numbers a merchant switching from
+Klaviyo will look for first. It holds as long as it stays one page, one
+range control and no configuration: no custom reports, no chart picker,
+no saved views.
+
+**Every number is invented** and the page says so in the filter row and
+in each chart title ("(sample)"). The data comes from a **seeded**
+generator in the script (mulberry32, seed 20261217), so it is the same on
+every visit, and it is built from counts, so every figure agrees with
+every other: rates are computed from counts, campaigns + flows =
+attributed, form sign-ups + checkout opt-ins = new subscribers, weekly
+columns sum to the tile. Campaigns go out Tuesdays and Fridays to the
+whole list. The four flows are the strategy page's four types; the
+three forms are Popup, Flyout and Footer sign-up. Benchmark medians are
+invented too, and one is set so a "Fair" shows — a sample where you beat
+everyone at everything reads as a sales pitch.
+
+**Benchmarks ignore the range**: peers are compared over a fixed 90
+days, and the page says so. The deliverability thresholds are this
+page's own rules of thumb, printed next to each number (bounce under 1%
+healthy and over 2% needs attention match Klaviyo's guidance; spam under
+0.01% healthy does too; the rest are judgement).
+
+**One ink, charts included.** Every chart is a single series in #303030,
+so no categorical palette exists or is needed. Status is a word and a
+symbol (✓ Healthy, ! Watch it, ✕ Needs attention), deltas are ▲ / ▼ and
+signed, never green or red. Rates' deltas are in points, counts' and
+money's in percent. **If a chart ever needs two series it needs a
+second hue and a palette check — run the dataviz validator — not a
+grey.**
+
+**Charts are columns, not lines.** Daily attributed revenue is spiky by
+nature (campaign days), and a line through it read as a row of
+mountains; columns show campaign days honestly. 7 and 30 days draw a
+column per day; 90 days draws by week (13 columns), with the short week
+at the oldest end so it never looks like a recent dip. Every chart is
+measured and redrawn at its real width (a `ResizeObserver`), has a
+hover / arrow-key readout, and a "Show as a table" twin. Revenue by flow
+is HTML bars with the value at the tip.
+
+**Fonts: the pricing split.** Bryndan for the h1, the intro and the
+chrome; `--font-ui` in every panel.
+
+**Tiles draw their own hairlines** (box-shadow right and bottom), so an
+empty grid slot — five tiles on a two-column phone — stays white instead
+of showing the grey the old 1px-gap trick filled it with.
+
+Verified 2026-12-17 at desktop and 375px: all three ranges, totals that
+agree, hover and keyboard readouts, table views, no console errors, no
+overflow.
+
+### Two versions on one page (2026-12-17)
+
+Asked whether the full dashboard overwhelms a busy operator who looks
+once a month to improve a little, Claude's answer was yes: ~40 numbers,
+most of which never change a decision, open rate the loudest and least
+trustworthy (Apple Mail Privacy Protection opens emails itself), and a
+benchmarks card that the Strategy section's own rule names as the thing
+the product refuses to be. **Shep's call: keep the full version and build
+the cut-down one below it, so the two can be compared.** Neither is
+chosen yet. Each opens with a Bryndan h2 outside the panels ("The full
+version", "The cut-down version"); the full one carries a "Skip to the
+cut-down version" link to `#lean`. Both headings and paragraphs are
+Claude's placeholders.
+
+**The cut-down version** (`.lean`, `renderLean()`) is three questions,
+one fixed period:
+
+- **Fixed to the last 30 days against the 30 before.** The range buttons
+  do not reach it — a monthly look doesn't need a range control. It
+  reuses `slice()`, so its figures match the full version's at 30 days.
+- **Is email earning more?** Three tiles: attributed revenue, share of
+  store revenue, revenue per recipient (the one that rises when you send
+  better rather than more).
+- **What worked?** Every campaign in the month, ranked by revenue per
+  recipient, and the four flows with this month's and last month's
+  revenue per recipient. **The ranking column sits next to the name**,
+  not at the end, so it is on screen on a phone where the tables scroll
+  sideways. Click and placed-order rate stay as columns because they
+  explain why revenue per recipient moved. The flow arrows compare the
+  *printed* two-decimal values ($0.54 against $0.54 gets none) and sit in
+  a fixed-width `.arr` slot so the column stays aligned.
+- **Is anything broken?** One sentence — "All clear. Your email is
+  landing and your list is growing." or "N things to look at." plus a
+  line per problem in plain words — then bounce, spam, unsubscribes and
+  net list growth in small type. Same thresholds as the full version's
+  deliverability card, plus a shrinking list. The sample shop is
+  healthy, so the warning branch never shows on the page; it was checked
+  on a throwaway copy with the thresholds forced.
+- A closing note names what was left out (open rate, benchmarks, audience
+  totals, per-form numbers) and says they are in the full version.
+
+**The divider above it sits on `.version-head`, not on `.wrap`**, so it
+starts and stops where the writing does — the same rule as the header's
+and the hero's.
+
+If Shep picks one, delete the other and its CSS; if he picks the cut-down
+one, its paragraph's "the same shop" framing and the "Skip to" link go
+with the full version.
+
 ## Link previews (2026-10-24)
 
 All three pages had a `<title>` and a meta description and nothing else, so
@@ -744,7 +884,7 @@ after `canonical`.
   changes.** Re-run the script and look at the PNG; it asserts that the
   wrapped headline does not run into the plane, so a longer one will trip
   the build rather than ship a collision. The three `og:image:alt` lines
-  quote the headline too — all six pages, change one, change all six.
+  quote the headline too — all seven pages, change one, change all seven.
 - PNG, composited onto opaque white, not the transparent `paper-plane.png`
   and not SVG: scrapers don't render SVG, and X in dark mode would draw the
   black strokes on near-black.
